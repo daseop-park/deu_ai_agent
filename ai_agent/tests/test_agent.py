@@ -2,7 +2,7 @@ from datetime import date
 
 import httpx
 import openai
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
 from conftest import BUS_URL, DINING_URL, SCHEDULE_URL, Sleep, tool_call
 from deu_agent.agent.context import SourceRegistry
@@ -212,6 +212,74 @@ async def test_consumer_can_stop_early(make_agent):
             break
     await gen.aclose()
     assert seen[-1] == "token"
+
+
+# ── 검색 선실행 (A안) ───────────────────────────────────────
+
+
+async def test_prefetch_answers_in_one_model_call(make_agent):
+    agent, model = make_agent([AIMessage("중식은 11:00 ~ 15:00예요 [1].")], prefetch_search=True)
+    events = await collect(agent, "학식 몇 시까지 해?")
+    assert types(events)[:3] == ["meta", "status", "status"]
+    assert events[1].stage == "searching" and events[2].stage == "generating"
+    assert len(model.seen) == 1  # 모델 호출 1번으로 답함
+    first = model.seen[0]
+    assert isinstance(first[-1], ToolMessage) and "미리 검색 결과" in first[-1].content and DINING_URL in first[-1].content
+    assert isinstance(first[-2], AIMessage) and first[-2].tool_calls[0]["id"].startswith("prefetch_")
+    assert [s.url for s in events[-2].items] == [DINING_URL]
+    answer = await make_agent([AIMessage("중식은 15:00까지예요 [1].")], prefetch_search=True)[0].ainvoke("학식 몇 시까지 해?")
+    assert answer.trace.tool_calls[0]["args"]["prefetch"] is True
+
+
+async def test_prefetch_followup_uses_previous_question(make_agent):
+    agent, model = make_agent([AIMessage("창원은 18:10에 출발해요 [1].")], prefetch_search=True)
+    history = [
+        ChatTurn(role="user", content="울산 통학버스 몇 시 출발해?"),
+        ChatTurn(role="assistant", content="울산 방면은 07:00에 출발해요."),
+    ]
+    await agent.ainvoke("그럼 창원은?", history)
+    call = model.seen[0][-2].tool_calls[0]
+    assert call["args"]["query"] == "울산 통학버스 몇 시 출발해? 그럼 창원은?"
+    assert BUS_URL in model.seen[0][-1].content
+
+
+async def test_prefetch_skipped_when_nothing_found(make_agent):
+    agent, model = make_agent([AIMessage("제가 가진 자료에서는 확인되지 않아요.")], prefetch_search=True, min_bm25_score=99.0)
+    events = await collect(agent, "총장 연봉 얼마야?")
+    assert not any(isinstance(m, ToolMessage) for m in model.seen[0])
+    assert [e.stage for e in events if e.type == "status"] == ["searching"]
+    assert events[-2].items == []
+
+
+async def test_prefetch_then_model_can_still_call_tools(make_agent):
+    agent, model = make_agent(
+        [tool_call("get_academic_schedule", {"keyword": "기말"}), AIMessage("기말시험은 2026-12-15부터예요 [2].")],
+        prefetch_search=True,
+    )
+    answer = await agent.ainvoke("학생 식당 문 닫는 기말고사 기간은 언제야?")  # 미리 검색에 식당 자료가 걸리는 질문
+    assert [c["name"] for c in answer.trace.tool_calls] == ["search_campus_info", "get_academic_schedule"]
+    assert answer.trace.tool_calls[0]["args"]["prefetch"] is True
+    retrieved = [s.url for s in answer.trace.retrieved]
+    assert DINING_URL in retrieved and retrieved[-1] == SCHEDULE_URL  # 미리 검색 출처 뒤에 일정 출처가 이어서 번호를 받음
+
+
+async def test_retriever_can_exclude_doc_types(make_agent):
+    agent, _ = make_agent([])
+    res = await agent.retriever.search("수덕전 학생 식당", exclude_doc_types={"info"})
+    assert not res.hits  # 테스트 인덱스는 모두 info
+
+
+def test_budget_ignores_prefetch_call():
+    from deu_agent.agent.middleware import model_calls_this_turn
+
+    msgs = [
+        HumanMessage("q"),
+        AIMessage("", tool_calls=[{"name": "search_campus_info", "args": {}, "id": "prefetch_1"}]),
+        ToolMessage("r", tool_call_id="prefetch_1"),
+        AIMessage("", tool_calls=[{"name": "list_notices", "args": {}, "id": "call_9"}]),
+        ToolMessage("r", tool_call_id="call_9"),
+    ]
+    assert model_calls_this_turn(msgs) == 1
 
 
 def test_health(make_agent):

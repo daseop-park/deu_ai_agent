@@ -131,8 +131,17 @@ def test_chunking_repeats_table_header_and_respects_size():
     assert len(chunks) > 2
     for c in chunks[1:]:
         if "시설3" in c or "시설2" in c:
-            assert c.splitlines()[0] == "시설물 | 수용인원 | 관리부서 | 사용지침"
-    assert all(len(c) <= 300 + 80 for c in chunks)
+            # 끊긴 표의 다음 청크는 표 제목 + 머리 행으로 시작
+            assert c.splitlines()[:2] == ["시설물 현황", "시설물 | 수용인원 | 관리부서 | 사용지침"]
+    assert all(len(c) <= 300 + 100 for c in chunks)
+
+
+def test_chunking_keeps_section_title_for_split_table():
+    rows = "\n".join(f"절차{i} | 설명 {'가' * 40}" for i in range(12))
+    text = "일반시설물 안내 문단입니다.\n효민축구장\n구분 | 비고\n" + rows
+    chunks = split_into_chunks(text, size=250, overlap=0)
+    later = [c for c in chunks[1:] if "절차11" in c][0]
+    assert later.splitlines()[:2] == ["효민축구장", "구분 | 비고"]
 
 
 def test_chunking_joins_colon_lines_and_splits_long_paragraph():

@@ -24,7 +24,7 @@ from deu_agent.config import Settings
 from deu_agent.ingest.calendar import format_event, weekday_ko
 from deu_agent.lexicon import BOARD_ALIASES, SCHEDULE_SYNONYMS
 from deu_agent.privacy import mask_text
-from deu_agent.retrieval.hybrid import HybridRetriever
+from deu_agent.retrieval.hybrid import HybridRetriever, SearchResult
 from deu_agent.retrieval.index import IndexBundle
 from deu_agent.retrieval.tokenizer import KoreanTokenizer
 from deu_agent.schemas import NoticeItem, ScheduleEvent
@@ -68,6 +68,26 @@ SEARCH_DESC = (
 )
 
 
+def format_search_result(ctx: AgentContext, query: str, result: SearchResult, *, prefix: str = "검색 결과") -> str:
+    """검색 결과를 모델이 읽을 텍스트로 만들고, 출처를 요청 레지스트리에 등록 ([n] 번호 부여)."""
+    blocks: list[str] = []
+    for hit in result.hits:
+        md = hit.doc.metadata
+        as_of = md.get("updated_at") or md.get("collected_at")
+        ref = ctx.sources.register(
+            key=f"{md.get('url')}#{md.get('attachment_name') or ''}",
+            title=md.get("title") or md.get("breadcrumb", ""),
+            url=md.get("url", ""),
+            as_of=as_of,
+        )
+        label = f"최종수정 {md['updated_at']}" if md.get("updated_at") else f"수집 {md.get('collected_at')}"
+        header, _, body = hit.doc.page_content.partition("\n")
+        title = md.get("title") or header.strip("[]")
+        blocks.append(f"[{ref}] {title} | {label} | {md.get('url', '')}\n{body.strip()}")
+    note = "\n(벡터 검색 장애로 단어 일치 검색만 사용함)" if result.vector_failed else ""
+    return f"{prefix} (질의: {query}){note}\n\n" + "\n\n".join(blocks)
+
+
 def _make_search(retriever: HybridRetriever) -> BaseTool:
     async def search_campus_info(query: str, runtime: ToolRuntime) -> str:
         ctx: AgentContext = runtime.context
@@ -79,22 +99,7 @@ def _make_search(retriever: HybridRetriever) -> BaseTool:
                 f"검색 결과 없음 (질의: {query}). 관련 자료를 찾지 못했다. 추측하지 말고 "
                 "'제가 가진 자료에서는 확인되지 않아요'라고 답한 뒤 바로가기(교내 전화번호, 대표 홈페이지 등)를 안내할 것."
             )
-        blocks: list[str] = []
-        for hit in result.hits:
-            md = hit.doc.metadata
-            as_of = md.get("updated_at") or md.get("collected_at")
-            ref = ctx.sources.register(
-                key=f"{md.get('url')}#{md.get('attachment_name') or ''}",
-                title=md.get("title") or md.get("breadcrumb", ""),
-                url=md.get("url", ""),
-                as_of=as_of,
-            )
-            label = f"최종수정 {md['updated_at']}" if md.get("updated_at") else f"수집 {md.get('collected_at')}"
-            header, _, body = hit.doc.page_content.partition("\n")
-            title = md.get("title") or header.strip("[]")
-            blocks.append(f"[{ref}] {title} | {label} | {md.get('url', '')}\n{body.strip()}")
-        note = "\n(벡터 검색 장애로 단어 일치 검색만 사용함)" if result.vector_failed else ""
-        return f"검색 결과 (질의: {query}){note}\n\n" + "\n\n".join(blocks)
+        return format_search_result(ctx, query, result)
 
     return StructuredTool.from_function(
         coroutine=search_campus_info, name="search_campus_info", description=SEARCH_DESC, args_schema=SearchArgs

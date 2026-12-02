@@ -14,13 +14,19 @@ from deu_agent.agent.prompts import render_system_prompt
 from deu_agent.config import Settings
 
 
+PREFETCH_CALL_PREFIX = "prefetch_"
+
+
 def model_calls_this_turn(messages: list) -> int:
-    """마지막 사용자 메시지 뒤에 모델이 몇 번 응답했는지."""
+    """마지막 사용자 메시지 뒤에 모델이 몇 번 응답했는지 (검색 선실행으로 넣은 가짜 호출은 제외)."""
     n = 0
     for m in reversed(messages):
         if isinstance(m, HumanMessage):
             break
         if isinstance(m, AIMessage):
+            ids = [tc.get("id") or "" for tc in m.tool_calls]
+            if ids and all(i.startswith(PREFETCH_CALL_PREFIX) for i in ids):
+                continue
             n += 1
     return n
 
