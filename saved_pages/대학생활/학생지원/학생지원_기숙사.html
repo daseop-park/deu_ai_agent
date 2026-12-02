@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://dorm.deu.ac.kr/00/0000.do -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no,  maximum-scale=1.0, minimum-scale=1.0">
+		
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="Expires" content="-1">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Cache-Control" content="No-Cache">
+		<meta name="naver-site-verification" content="88224c3e5845a265ff9ad58bf3bd08a512aad443">
+		<link rel="shortcut icon" href="https://dorm.deu.ac.kr/resources/images/favicon.ico">
+		<title>동의대학교 효민생활관</title>
+		<link rel="stylesheet" href="./학생지원_기숙사_files/layout_pc.css">
+		<link rel="stylesheet" href="./학생지원_기숙사_files/layout_tb.css">
+		<link rel="stylesheet" href="./학생지원_기숙사_files/layout_mo.css">
+		<link rel="stylesheet" href="./학생지원_기숙사_files/subcon.css">
+		<link rel="stylesheet" href="./학생지원_기숙사_files/board.css">
+		<link rel="stylesheet" href="./학생지원_기숙사_files/base.css">
+		<link href="./학생지원_기숙사_files/aos.css" rel="stylesheet">
+		<!-- <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script> -->
+		<script src="./학생지원_기숙사_files/aos.js"></script>	
+		<script src="./학생지원_기숙사_files/jquery-1.11.0.min.js"></script>
+		<script src="./학생지원_기숙사_files/jquery-3.6.0.min.js"></script>
+		<script src="./학생지원_기숙사_files/jquery.slides.min.js"></script>
+		<script src="./학생지원_기숙사_files/kmc.js"></script>
+		<script src="./학생지원_기숙사_files/menu.js"></script>	
+		<script src="./학생지원_기숙사_files/json3.min.js"></script>
+		<script src="./학생지원_기숙사_files/validation.js"></script>
+
+		<script>
+			$(document).ready(function () {
+				navi();
+			});
+		</script>		
+		<script>
+			// 사이트맵 레이어
+			$(document).ready(function () {
+				$('#header')
+					.find('.mapOpen')
+					.click(function () {
+						$('#smaplayer').slideToggle('slow');
+					});
+			});
+			$(document).ready(function () {
+				$('#smaplayer')
+					.find('.close_sitemap')
+					.click(function () {
+						$('#smaplayer').slideToggle('slow');
+					});
+			});
+
+			// 메뉴 네비게이션
+			$(document).ready(function () {
+				$('#navi').hover(
+					function () {
+						$('.s_menu').stop().slideToggle('slow');
+					},
+					function () {
+						$('.s_menu').stop().slideToggle('slow');
+					}
+				);
+
+				$('.s_group').hover(
+					function () {
+						var i = $('.s_group').index($(this));
+
+						$('.mm_s:eq(' + i + ')').addClass('hov');
+						$('.sm_img li:eq(' + i + ')').removeClass('blind');
+					},
+					function () {
+						$('.mm_s.hov').removeClass('hov');
+						$('.sm_img li:not(.blind)').addClass('blind');
+					}
+				);
+			});
+
+			var login_id = '';
+			var login_roles = '';
+			var login_sebu_gubun = '';
+
+			$(document).ready(function () {
+				$('#pw').keydown(function (event) {
+					if (event.keyCode == '13') {
+						getLogin();
+					}
+				});
+			});
+			var username = '';
+			$(document).ready(function () {
+				// 로그인 ,비로그인시  사용자명 표시,미표시
+
+				if (username == '') {
+					$('.logininfo').hide();
+				} else {
+					$('.logininfo').show();
+				}
+			});
+		</script>
+	</head>
+
+	<body data-aos-easing="ease" data-aos-duration="1200" data-aos-delay="0">
+	
+		<!-- skip navigation -->
+		<linker class="blind">
+			<h1>바로가기 서비스</h1>
+			<ul>
+				<li><a href="https://dorm.deu.ac.kr/00/0000.do#navi">메뉴 목차 바로가기</a></li>
+				<li><a href="https://dorm.deu.ac.kr/00/0000.do#wrap_con">본문 바로가기</a></li>
+				<li><a href="https://dorm.deu.ac.kr/00/0000.do#footer">바닥글 바로가기</a></li>
+			</ul>
+		</linker>
+		<hr class="blind">
+		<!-- skip navigation -->
+
+		<a href="https://dorm.deu.ac.kr/00/sysmanager.do" class="admin_btn"><span class="blind">관리자 로그인</span></a>
+
+		<!-- HEADER start -->
+		<!-- sitemap layer start -->
+		<section id="smaplayer">
+			<div class="sitemap_area">
+				<ul class="sitemap_ul">
+					<li class="depth1_menu line_left">
+						<a href="https://dorm.deu.ac.kr/10/1010.do" class="depth1_btn">생활관소개</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/10/1010.do" class="depth2_btn">설립목적</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/10/1020.do" class="depth2_btn">생활관연혁</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/10/1030.do" class="depth2_btn">조직도</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/10/1040.do" class="depth2_btn">연락처</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/10/1050.do" class="depth2_btn">오시는길</a></li>
+						</ul>
+					</li>
+					<li class="depth1_menu">
+						<a href="https://dorm.deu.ac.kr/20/2010.do" class="depth1_btn">시설안내</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/20/2010.do" class="depth2_btn">층별안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/20/2020.do" class="depth2_btn">관생실내부</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/20/2030.do" class="depth2_btn">편의시설</a></li>
+						</ul>
+					</li>
+					<li class="depth1_menu">
+						<a href="https://dorm.deu.ac.kr/30/3010.do" class="depth1_btn">입사/퇴사안내</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3010.do" class="depth2_btn">입사안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3020.do" class="depth2_btn">퇴사안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3030.do" class="depth2_btn">입사신청</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3040.do" class="depth2_btn">납부/재관증명서</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3050.do" class="depth2_btn">합격자 이용안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/30/3060.do" class="depth2_btn">오류시 대처방법</a></li>
+						</ul>
+					</li>
+					<li class="depth1_menu">
+						<a href="https://dorm.deu.ac.kr/40/4010.do" class="depth1_btn">생활안내</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4010.do" class="depth2_btn">관생수칙</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4020.do" class="depth2_btn">상벌규정</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4030.do" class="depth2_btn">생활안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4040.do" class="depth2_btn">외박신청 안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4050.do" class="depth2_btn">기타안내</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/40/4060.do" class="depth2_btn">행사일정</a></li>
+							
+						</ul>
+					</li>
+					<li class="depth1_menu">
+						<a href="https://dorm.deu.ac.kr/50/5010.do" class="depth1_btn">효민자치회</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/50/5010.do" class="depth2_btn">자치회 소개</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/50/5020.do" class="depth2_btn">자치회 게시판</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/50/5030.do" class="depth2_btn">자치회 행사일정</a></li>
+						</ul>
+					</li>
+					<li class="depth1_menu">
+						<a href="https://dorm.deu.ac.kr/60/6010.do" class="depth1_btn">커뮤니티</a>
+						<ul class="depth1_ul">
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6010.do" class="depth2_btn">공지사항</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6020.do" class="depth2_btn">FAQ</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6030.do" class="depth2_btn">Q&amp;A</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6040.do" class="depth2_btn">시설고장신고</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6050.do" class="depth2_btn">주간식단표</a></li>
+							<li class="depth2_menu"><a href="https://dorm.deu.ac.kr/60/6060.do" class="depth2_btn">서식자료실</a></li>
+							<!-- <li class="depth2_menu"><a href="/60/6070.do" class="depth2_btn">분실물확인</a></li>
+							<li class="depth2_menu"><a href="/60/6080.do" class="depth2_btn">카드뉴스</a></li> -->
+						</ul>
+					</li>
+				</ul>
+			</div>
+			<a href="https://dorm.deu.ac.kr/00/0000.do#" class="close_sitemap"><span class="blind">사이트맵 닫기</span></a>
+		</section>
+		<!-- sitemap layer end -->
+
+		<section id="header">
+			<div class="top_line"></div>
+			<div class="gnb">
+				<div class="top_logo" id="logops">
+					<a href="https://dorm.deu.ac.kr/00/0000.do" id="logo_img">
+						<h1><span class="blind">동의대학교 효민생활관</span></h1>
+					</a>
+				</div>
+				<div class="sitemap_btn">
+					<button type="button" class="mapOpen"><span>사이트맵 열기</span></button>
+				</div>
+				<!-- <div class="lang_btn blind_pc">
+					<a href="../eng/00/0000.do">English</a>
+				</div>				 -->
+				<div class="navMobile">
+					<!-- Mobile menu : depth01, depth02, depth03까지 노출 -->
+					<button type="button" onclick="navOpen()" class="navOpen"><span>모바일 메뉴 열기</span></button>
+					<div class="navPanel">
+						<div class="menuArea">
+							<div class="menuList">
+								<div id="mo_spot">
+									<ul>
+										
+											<li><a href="https://dorm.deu.ac.kr/90/9050.do" class="login_btn">입사생 로그인<br></a></li>
+											<li><a href="https://dorm.deu.ac.kr/90/9040.do">합격자조회<br></a></li>
+										
+										<li><a href="https://dorm.deu.ac.kr/90/9060.do">상벌점조회</a></li>
+									</ul>
+								</div>
+								<ul class="depth01_lists">
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/00/0000.do#" class="depth01">생활관소개</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/10/1010.do" class="depth02">설립목적</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/10/1020.do" class="depth02">생활관연혁</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/10/1030.do" class="depth02">조직도</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/10/1040.do" class="depth02">연락처</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/10/1050.do" class="depth02">오시는길</a></li>
+										</ul>
+									</li>
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/20/2010.do" class="depth01">시설안내</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/20/2010.do" class="depth02">층별안내도</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/20/2020.do" class="depth02">관생실 내부</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/20/2030.do" class="depth02">편의시설</a></li>
+										</ul>
+									</li>
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/30/3010.do" class="depth01">입사/퇴사안내</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3010.do" class="depth02">입사안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3020.do" class="depth02">퇴사안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3030.do" class="depth02">입사신청</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3040.do" class="depth02">납부/재관증명서</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3050.do" class="depth02">합격자 이용안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/30/3060.do" class="depth02">오류시 대처방법</a></li>
+										</ul>
+									</li>
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/40/4010.do" class="depth01">생활안내</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4010.do" class="depth02">관생수칙</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4020.do" class="depth02">상벌규정</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4030.do" class="depth02">생활안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4040.do" class="depth02">외박신청안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4050.do" class="depth02">기타안내</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/40/4060.do" class="depth02">행사일정</a></li>
+										
+										</ul>
+									</li>
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/50/5010.do" class="depth01">자치회/교육</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/50/5010.do" class="depth02">자치회 소개</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/50/5020.do" class="depth02">자치회 게시판</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/50/5030.do" class="depth02">자치회 일정</a></li>
+										</ul>
+									</li>
+									<li class="depth01_list hasSub">
+										<a href="https://dorm.deu.ac.kr/60/6010.do" class="depth01">커뮤니티</a>
+										<ul class="depth02_lists">
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6010.do" class="depth02">공지사항</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6020.do" class="depth02">FAQ</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6030.do" class="depth02">Q&amp;A</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6040.do" class="depth02">시설고장신고</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6050.do" class="depth02">주간식단표</a></li>
+											<li class="depth02_list"><a href="https://dorm.deu.ac.kr/60/6060.do" class="depth02">서식자료실</a></li>
+											<!-- <li class="depth02_list"><a href="/60/6070.do" class="depth02">분실물확인</a></li>
+											<li class="depth02_list"><a href="/60/600.do" class="depth02">카드뉴스</a></li> -->
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<button type="button" onclick="navClose()" class="navClose"><span>모바일 메뉴 닫기</span></button>
+						<div onclick="navClose()" class="menuBg"></div>
+					</div>
+				</div>
+				<!-- Mobile menu E -->
+
+				<div class="spot">
+					<ul>
+						<li class="mr10"><a href="https://www.deu.ac.kr/" target="_blank">동의대학교</a></li>
+			        	
+			        		<li class="pl10 colorbg"><a href="https://dorm.deu.ac.kr/90/9050.do" class="login_btn">입사생 로그인</a></li>
+							<li class="pl10 colorbg"><a href="https://dorm.deu.ac.kr/90/9040.do">합격자조회</a></li>
+							<li class="pr10 pl10 colorbg"><a href="https://dorm.deu.ac.kr/90/9060.do">상벌점조회</a></li>
+						    
+					</ul>
+				</div>
+			</div>
+				
+			<!-- navigation start -->
+			<h2 class="blind">네비게이션</h2>
+			<div id="navi">
+				<div id="navi_con">
+<!-- Navigation Script -->
+
+ 			 <div class="m_menu"><ul><li class="mm_li"><a href="https://dorm.deu.ac.kr/10/1010.do" class="mm_s">생활관소개</a></li><li class="mm_li"><a href="https://dorm.deu.ac.kr/20/2010.do" class="mm_s">시설안내</a></li><li class="mm_li"><a href="https://dorm.deu.ac.kr/30/3010.do" class="mm_s">입사/퇴사안내</a></li><li class="mm_li"><a href="https://dorm.deu.ac.kr/40/4010.do" class="mm_s">생활안내</a></li><li class="mm_li"><a href="https://dorm.deu.ac.kr/50/5010.do" class="mm_s">효민자치회</a></li><li class="mm_li"><a href="https://dorm.deu.ac.kr/60/6010.do" class="mm_s">커뮤니티</a></li></ul></div><div class="s_menu" style="display: block; overflow: hidden; height: 15.6432px; padding-top: 0px; margin-top: 0px; padding-bottom: 0px; margin-bottom: 0px;"><div class="sm_area"><ul class="sm_ul"><li class="s_group"><h3 class="blind">생활관소개</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/10/1010.do">설립목적</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/10/1020.do">생활관연혁</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/10/1030.do">조직도</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/10/1040.do">연락처</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/10/1050.do">오시는길</a></li></ul></li><li class="s_group"><h3 class="blind">시설안내</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/20/2010.do">층별안내도</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/20/2020.do">관생실 내부</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/20/2030.do">편의시설</a></li></ul></li><li class="s_group"><h3 class="blind">입사/퇴사안내</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3010.do">입사안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3020.do">퇴사안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3030.do">입사신청</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3040.do">납부/재관증명서</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3050.do">합격자 이용안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/30/3060.do">오류시 대처방법</a></li></ul></li><li class="s_group"><h3 class="blind">생활안내</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4010.do">관생수칙</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4020.do">상벌규정</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4030.do">생활안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4040.do">외박신청안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4050.do">기타안내</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/40/4060.do">행사일정</a></li></ul></li><li class="s_group"><h3 class="blind">효민자치회</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/50/5010.do">자치회 소개</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/50/5020.do">자치회 게시판</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/50/5030.do">자치회 일정</a></li></ul></li><li class="s_group"><h3 class="blind">커뮤니티</h3><ul class="left_line right_line"><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6010.do">공지사항</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6020.do">FAQ</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6030.do">Q&amp;A</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6040.do">시설고장신고</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6050.do">주간식단표</a></li><li><a class="sm_s" href="https://dorm.deu.ac.kr/60/6060.do">서식자료실</a></li></ul></li></ul><div class="sm_img_fx right_line"><img src="https://dorm.deu.ac.kr/00/0000.do" alt=""></div></div><div class="s_menu_bg"></div></div></div>
+			</div>
+			<!-- navigation end -->
+		</section>
+		<!-- HEADER end -->
+
+
+<hr class="blind">
+<!-- AOS install script -->
+<script>
+	AOS.init({
+		duration: 1200, // 1.2초 구동 
+	});
+</script>
+<script>
+	// 메인 이미지 롤링
+	$(document).ready(function () {
+		$('.slider').each(function () {
+			var $this = $(this);
+			var $group = $this.find('.slide-group');
+			var $slides = $this.find('.slide');
+			var buttonArray = [];
+			var currentIndex = 0;
+			var timeout;
+
+			var $nav = $('.slide-nav').find('div');
+
+			$nav.on('click', function (event) {
+				event.preventDefault();
+				console.log($(this));
+				if ($(this).hasClass('next')) {
+					if (currentIndex === $slides.length - 1) {
+						move(0);
+					}
+					move(currentIndex + 1);
+				} else {
+					if (currentIndex === 0) {
+						move($slides.length - 1);
+					}
+					move(currentIndex - 1);
+				}
+			});
+
+			function move(newIndex) {
+				var animateLeft, slideLeft;
+
+				advance();
+
+				if ($group.is(':animated') || currentIndex === newIndex) {
+					return;
+				}
+
+				buttonArray[currentIndex].removeClass('active');
+				buttonArray[newIndex].addClass('active');
+
+				if (newIndex > currentIndex) {
+					slideLeft = '100%';
+					animateLeft = '-100%';
+				} else {
+					slideLeft = '-100%';
+					animateLeft = '100%';
+				}
+
+				$slides.eq(newIndex).css({
+					left: slideLeft,
+					display: 'block'
+				});
+
+				$group.animate({left: animateLeft}, function () {
+					$slides.eq(currentIndex).css({display: 'none'});
+					$slides.eq(newIndex).css({left: 0});
+					$group.css({left: 0});
+					currentIndex = newIndex;
+				});
+			}
+
+			function advance() {
+				clearTimeout(timeout);
+				timeout = setTimeout(function () {
+					if (currentIndex < $slides.length - 1) {
+						move(currentIndex + 1);
+					} else {
+						move(0);
+					}
+				}, 8000);
+			}
+
+			$.each($slides, function (index) {
+				var $button = $('<button type="button" class="slide-btn">&bull;</button>');
+				if (index === currentIndex) {
+					$button.addClass('active');
+				}
+				$button
+					.on('click', function () {
+						move(index);
+					})
+					.appendTo('.slide-buttons');
+				buttonArray.push($button);
+			});
+
+			advance();
+		});
+
+		quickServiceMenu();
+	});
+</script>
+<style>
+	iframe { display:none !important;}
+</style>
+<!--main container start -->
+<section id="wrap_con">
+	<div class="main_visual">
+		<span class="blind"><h2>사진이미지</h2></span>
+		<!--main image Slide area -->
+		<div id="main_img_pc" class="slider">
+			<div class="event_pop">
+				<div class="pop_box">
+					<h2 class="ev_tit">동의대학교 효민생활관 홈페이지<br class="mobile_mode"> 리뉴얼 오픈안내</h2>
+					<div class="ev_txt">동의대학교 효민생활관 홈페이지가 반응형 홈페이지로 새롭게 개편되었습니다. 스마트폰에서도 입사신청 및 마이페이지 이용이 가능하니 편리하게 사용하시길 바랍니다.</div>
+					<ul class="mt05">
+						<h3 class="ev_txt2">※ 각종 오류시(담당자에게 문의하세요 뜰경우) 대처방법 안내</h3>
+						<li class="ev_txt3 mt10"><b class="coRED">*강제 새로고침</b> : <strong class="coBLACK">Ctrl</strong>(키보드 컨트롤키) + <strong class="coBLACK">F5</strong>(키보드 펑션 버튼) / <strong>쿠키파일 삭제</strong></li>
+					</ul>
+					<a href="https://dorm.deu.ac.kr/30/3060.do" class="ev_btn">브라우저별 대처방법 안내</a>
+				</div>
+			</div>
+			<ul class="mslogan">
+				<li class="slogan_kor01"><span data-aos="fade-right" data-aos-delay="600" class="aos-init aos-animate">세계도시 부산의 중심대학, 창의적 글로벌 인재의 전당<br>시대를 선도하는 전문 인력의 요람</span></li>
+				<li class="slogan_kor02 aos-init aos-animate" data-aos="fade-in" data-aos-delay="2000">동의대학교 효민생활관</li>
+			</ul>
+			<div class="slogan_bg1"></div>
+			<div class="slogan_bg2"></div>
+			<div class="slide-viewer">
+				<div class="slide-group" style="left: 0px;">
+					<div class="slide slide-1" style="display: none;"></div>
+					<div class="slide slide-2" style="left: 0px; display: none;"></div>
+					<div class="slide slide-3" style="left: 0px; display: none;"></div>
+					<div class="slide slide-4" style="left: 0px; display: block;"></div>
+				</div>
+			</div>
+			<div class="slide-nav">
+				<div class="prev"></div>
+				<div class="next"></div>
+			</div>
+			<div class="slide-buttons"><button type="button" class="slide-btn">•</button><button type="button" class="slide-btn">•</button><button type="button" class="slide-btn">•</button><button type="button" class="slide-btn active">•</button></div>
+		</div>
+		<!-- <div class="sangsi_ben">
+			<a href="/30/3050.do" class="pass_btn"><div class="ben_tit">합격자 홈페이지 이용안내</div><div class="ben_txt">합격자조회/납부관련안내/결핵증명서등록/입사서약 안내</div></a>
+		</div> -->
+		<div class="main_ben">
+			<ul class="ben_ul">
+				<li class="ben_left"><div class="ben_box"><a href="https://dorm.deu.ac.kr/30/3030.do" class="ben_btn01"><span class="kor">온라인 입사신청</span><span class="eng">Application</span></a></div></li>
+				<li class="ben_right"><div class="ben_box"><a href="https://dorm.deu.ac.kr/90/9040.do" class="ben_btn02"><span class="kor">합격자조회</span><span class="eng">Application result</span></a></div></li>
+			</ul>
+		</div>
+		<!--main image Slide area END-->
+	</div>
+	<div class="container">
+		<div class="ben_area">
+			<ul class="ben_ul">
+				<li class="quick_li">
+					<a class="q_btn" href="https://dorm.deu.ac.kr/30/3010.do">
+						<div class="ico_btn"><img src="./학생지원_기숙사_files/qicon_bg01.png" alt="입사신청 안내"></div>
+						<span><spa class="blind_mo">온라인 </spa>입사신청 방법안내</span>
+					</a>
+				</li>
+				<li class="quick_li">
+					<a class="q_btn" href="https://dorm.deu.ac.kr/30/3050.do">
+						<div class="ico_btn"><img src="./학생지원_기숙사_files/qicon_bg01.png" alt="합격자 홈페이지 이용안내"></div>
+						<span>합격자 서류<spa class="blind_mo blind_tab"> 업로드</spa> 안내<spa class="blind_mo">(합격자조회,납부안내,입사서약)</spa></span>
+					</a>
+				</li>
+			</ul>
+			<div class="left_area"></div>
+			<div class="right_area"></div>
+		</div>
+		<div class="board_area">
+			<div class="area_top">
+				<h1 class="area_title">공지사항</h1>
+				<a href="https://dorm.deu.ac.kr/60/6010.do" class="more_btn"><strong class="coRED">+</strong> 더보기</a>
+			</div>
+			<ul class="noti_ul" id="board_notice_1"><li class="noti_li"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63220','notice','duihappy','SC')"></a><div class="noti_box"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63220','notice','duihappy','SC')"><h3 class="noti_tit"><span class="mcate cate03 mr10">행복</span>2026학년도 12월 방문 점검 안내</h3><div class="noti_date">2026.11.23</div></a><div class="noti_con"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63220','notice','duihappy','SC')"><img src="./학생지원_기숙사_files/12월 방문 점검 안내.jpg" style="width:100%"><div></div></a></div></div></li><li class="noti_li"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63217','notice','duihappy','SC')"></a><div class="noti_box"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63217','notice','duihappy','SC')"><h3 class="noti_tit"><span class="mcate cate03 mr10">행복</span>2026학년도 2학기 학기(4개월) 퇴사예정일 조사</h3><div class="noti_date">2026.11.23</div></a><div class="noti_con"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63217','notice','duihappy','SC')"><img src="./학생지원_기숙사_files/2026학년도 2학기 학기(4개월) 퇴사예정일 조사.png" style="width:100%"><div></div></a></div></div></li><li class="noti_li"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63216','notice','deudorm06','SC')"></a><div class="noti_box"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63216','notice','deudorm06','SC')"><h3 class="noti_tit"><span class="mcate cate02 mr10">효민</span>(12/2~12/9) 2026-2학기 퇴사예정일 조사 안내</h3><div class="noti_date">2026.11.23</div></a><div class="noti_con"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63216','notice','deudorm06','SC')"><img src="./학생지원_기숙사_files/2026-2학기 퇴사예정일 조사.png" style="width:100%"><div></div></a></div></div></li><li class="noti_li"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63215','notice','deudorm06','SC')"></a><div class="noti_box"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63215','notice','deudorm06','SC')"><h3 class="noti_tit"><span class="mcate cate02 mr10">효민</span>2026-2학기 퇴사안내</h3><div class="noti_date">2026.11.23</div></a><div class="noti_con"><a href="https://dorm.deu.ac.kr/00/0000.do#" onclick="getBbs('63215','notice','deudorm06','SC')"><img src="./학생지원_기숙사_files/2026-2학기 퇴사안내.png" style="width:100%"><div></div></a></div></div></li></ul>
+		</div>
+		<!-- <div class="board_area">
+			<div class="area_top">
+				<h1 class="area_title">제2외성생활관(교외) 공지</h1>
+				<a href="/pages/60/6010.jsp?msebu=whesung" class="more_btn" ><strong class="coRED">+</strong> 더보기</a>
+			</div>
+			<ul class="noti_ul" id="board_notice_2">
+				
+			</ul>
+		</div> -->
+
+		<div class="food_area">
+			<div class="food_ul">
+				<h3 class="con_title03">효민생활관 식단<a href="https://dorm.deu.ac.kr/60/6050.do"><img src="./학생지원_기숙사_files/btn_more.png" width="15" height="15" class="ml10" alt="더보기"></a><span class="food_date" id="food_date">2026.11.26.</span></h3>
+				<div>
+					<table class="food_table">
+						<colgroup>
+							<col style="width:33.3%;">
+							<col style="width:33.3%;">
+							<col>
+						</colgroup>
+						<thead>
+							<tr>
+								<th>조식</th>
+								<th>중식</th>
+								<th>석식</th>
+							</tr>
+						</thead>
+						<tbody id="food"><tr><td class="te_left pl15">바지락살탕국 비엔나양파구이&amp;케찹 스크램블에그 오그락지 김치 요구르트 </td><td class="te_left pl15">&lt;특식&gt; 김치치즈볶음밥 미소유부국 회오리감자 콩나물무침 깍두기<br>도시락김 </td><td class="te_left pl15">버섯찌개 미트볼갈릭소스 들기름막국수 청경채겉절이 김치 도시락김 </td></tr></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<div class="food_area">
+			<div class="food_ul">
+				<h3 class="con_title03">행복기숙사 식단<a href="https://dorm.deu.ac.kr/60/6051.do"><img src="./학생지원_기숙사_files/btn_more.png" width="15" height="15" class="ml10" alt="더보기"></a><span class="food_date" id="food_date"></span></h3>
+				<div>
+					<table class="food_table">
+						<colgroup>
+							<col style="width:33.3%;">
+							<col style="width:33.3%;">
+							<col>
+						</colgroup>
+						<thead>
+							<tr>
+								<th>조식</th>
+								<th>중식</th>
+								<th>석식</th>
+							</tr>
+						</thead>
+						<tbody id="food2">
+							<!-- <tr>
+								<td>입력된 식단이 없습니다.</td>
+								<td>입력된 식단이 없습니다.</td>
+								<td>입력된 식단이 없습니다.</td>
+							</tr> -->
+						<tr><td class="te_left pl15">볼어묵매콤조림  콩가루배추국  동원양반김  다시마채무침  쌀밥  배추김치 </td><td class="te_left pl15">한식: 짜장라이스  계란파국  교자만두튀김*깨간장  오이생채  쌀밥  배추김치 <br> 일품: 중화덮밥 </td><td class="te_left pl15">한식: 오징어수제비볶음  팽이장국  콩나물무침  고추잎나물  쌀밥  배추김치 <br> 일품: 칼비빔면 </td></tr></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<div class="qservice_area"><h1 class="area_title">주요 서비스</h1><div class="m_qs_ul"><ul class="icon_ul"><li><a href="https://dorm.deu.ac.kr/30/3010.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg01.png" alt="입사안내"></div><span>입사안내</span></a></li><li><a href="https://dorm.deu.ac.kr/70/7020.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg02.png" alt="외박신청"></div><span>외박신청</span></a></li><li><a href="https://dorm.deu.ac.kr/40/4010.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg03.png" alt="관생수칙"></div><span>관생수칙</span></a></li><li><a href="https://dorm.deu.ac.kr/40/4020.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg04.png" alt="상벌규정"></div><span>상벌규정</span></a></li><li><a href="https://dorm.deu.ac.kr/60/6040.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg05.png" alt="시설고장신고"></div><span>시설고장신고</span></a></li><li><a href="https://dorm.deu.ac.kr/60/6060.do"><div class="ico_btn"><img src="./학생지원_기숙사_files/micon_bg06.png" alt="서식자료실"></div><span>서식자료실</span></a></li></ul></div></div>
+	</div>
+</section>
+<!--main container end -->
+
+<script src="./학생지원_기숙사_files/0000.js"></script>
+
+
+		<hr class="blind">	
+		<!--footer start -->
+
+		<section id="footer">
+			<div class="address_area">
+				<div class="bot_logo"><img src="./학생지원_기숙사_files/copyright_fi.png" alt="동의대학교 로고(단색)"></div>
+				<ul class="address_box">
+					<li>
+						<h1>동의대학교 효민생활관</h1>
+						<div>ADDRESS. 47340 부산광역시 부산진구 가야동 엄광로 176</div>
+						<div><b class="co_S7line">제2효민생활관</b> TEL. <span class="coBLACK">051-890-3601~3</span> / E-mail. <span class="coBLACK">deurh@deu.ac.kr</span></div>
+						<div><b class="co_S4line">행복기숙사</b> TEL. <span class="coBLACK">051-890-3622~4</span> / E-mail. <span class="coBLACK">deuhappy@deu.ac.kr</span></div>
+					</li>
+				</ul>
+				<div class="Fsite">
+					<div id="siteLink01">
+						<div class="fam">
+							<h2 class="blind">주요사이트</h2>
+							<ul>
+								<li><a target="_blank" href="http://www.deu.ac.kr/">동의대학교</a></li>
+								<li><a target="_blank" href="https://www.deu.ac.kr/www/scheduleList.do">동의대 학사일정</a></li>
+								<li><a target="_blank" href="https://dess.deu.ac.kr/">동의대 학사지원팀</a></li>
+								<li><a target="_blank" href="https://lib.deu.ac.kr/">중앙도서관</a></li>
+							</ul>
+						</div>
+					</div>
+					<a href="javascript:toggleDiv('siteLink01');" onfocus="blur()" class="fam_btn">관련사이트<span class="plus">＋</span></a>
+				</div>
+			</div>
+			<div class="copyright_area"><div class="copyright_box"><div class="btn_box"><ul class="bot_button"><li><a href="https://dorm.deu.ac.kr/90/9010.do" class="b_btn">개인정보처리방침</a></li><li><a href="https://dorm.deu.ac.kr/90/9020.do" class="b_btn">홈페이지이용약관</a></li><li><a href="https://dorm.deu.ac.kr/90/9030.do" class="b_btn">이메일무단수집거부</a></li><li><a href="https://dorm.deu.ac.kr/90/9040.do" class="b_btn">합격자조회</a></li><li><a href="https://dorm.deu.ac.kr/90/9050.do" class="b_btn">입사생 로그인</a></li><li><a href="https://dorm.deu.ac.kr/90/9060.do" class="b_btn">누적 상벌점조회</a></li></ul></div><div class="copyright"><span>COPYRIGHTⓒ Dong-eui University. Hyomin Residence Hall. </span><span> All Rights Reserved </span><a href="https://www.luccasoft.co.kr/" target="_blank">product by LUCCASOFT</a></div></div></div>
+			<div class="back">
+				<div class="btn_box">
+					<a href="https://dorm.deu.ac.kr/00/0000.do#" class="btn_back" onclick="location.href = document.referrer;"><img src="./학생지원_기숙사_files/btn_back.png" alt="back"><span class="back_txt">이전 페이지</span></a>
+				</div>
+			</div>
+
+
+			<div class="quick">
+				<a href="https://dorm.deu.ac.kr/00/0000.do#wrap_con" class="top">
+					<div>▲<br>Top</div>
+				</a>
+			</div>
+
+		</section>
+ 		<script src="./학생지원_기숙사_files/menu2.js"></script>	 	
+		<!--footer end -->
+	
+
+
+</body></html>

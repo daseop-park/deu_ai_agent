@@ -1,0 +1,5 @@
+beautifulsoup4
+lxml
+pymupdf
+pyhwp
+six  # pyhwp(hwp5txt)가 필요로 하는데 자동 설치되지 않음

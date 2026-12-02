@@ -1,0 +1,95 @@
+/* 광고 영역 */
+
+.ad_top_slide{
+  width: 100%;
+  height: 70px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 45px;
+}
+.txt_slide{
+  background-color: #2a2a2a;
+}
+.ad_banner a{
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.ad_banner p{
+  color: #FFF;
+  font-family: Pretendard;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.ad_top_slide .ad-swiper{
+  width: 100%;
+  height: 100%;  
+}
+
+/* 슬라이드 공통 */
+.ad_top_slide .swiper-slide{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  font-size: 24px;
+}
+
+.ad_top_slide .swiper-slide a{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  color: #fff;
+  text-decoration: none;
+}
+.ad_top_slide .swiper-slide.event_bg a{
+background: linear-gradient(90deg, #ADF0FF 18.27%, #A1FFE6 100%);
+}
+.w_bg{ 
+    background-color: #fff;
+    width: 100%;
+}
+.b_bg{
+      background-color: #E1EFFF;
+}
+.p_bg{
+      background-color: #ffe1e1;
+}
+.evt_bg01{
+    background-color:#EDF6FF;
+}
+.evt_bg02{
+	background: linear-gradient(90deg, #D8F8FF 18.27%, #CAFFF1 100%);
+}
+.evt_bg03 {
+    background: linear-gradient(90deg, #FFFBD5 0%, #F0FBFF 50%, #D9F7CA 100%);
+}
+/*251216추가 */
+.event_bg3{
+	background-image: url(/resources/images/choice/e_banner3_bg.png);
+	background-size: cover;
+}
+
+.basic-slide {
+    width: 100%;
+    height: 70px;
+    background-color: #F1F1F1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.ad_banner .basic-slide p{
+	color: #000;
+	
+}

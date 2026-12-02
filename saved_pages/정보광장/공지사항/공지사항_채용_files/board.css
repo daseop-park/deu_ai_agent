@@ -1,0 +1,105 @@
+.mConSlide1 .list_none{width:100%;min-height:160px;line-height:160px;text-align:center;border-right:0}
+
+.t_typel tbody th{background:#f4f7fc;}
+
+.btnBc.gray a,
+.btnBc.gray button,
+.btnBc.gray input{background-color:#c3c5c7;}
+
+.teachList > ul > li .box .btnUpdate{position:absolute;top:50px;right:0}
+.teachList > ul > li .box .btnUpdate a{display:block;padding:0 14px;width:107px;font-size:15px;line-height:39px;background:url('/_res/deu/_share/img/ic_bbs_write.png') no-repeat right 10px center;border:1px solid #c2c2c2}
+.teachList > ul > li .box .btnUpdate a:hover{border-color:#084bbb}
+
+/* 210610 요약정보 */
+.etc-con{}
+.etc-con .tit{background-color:#f6f7f8;font-size:.9rem;padding:20px}
+.etc-con .tit strong{display:inline-block;padding-right:10px}
+.etc-con .tit span{font-size:.8rem}
+.etc-con .con{padding:40px}
+
+.b-category span:not(:empty){width:80px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;background-color:#072C6A;/*var(--category-s);*/border-radius:100px;font-size:.875rem;margin:0 auto}
+.b-category span:empty{display:none}
+.b-category span:not(:empty)[data-nm="산학협력단"]{background-color:var(--category-s)}
+
+.b-privacy-box{margin-bottom:50px}
+.b-privacy-box .b-h5-tit01{color:#072c6a;font-size:1.25rem;padding:20px}
+.b-privacy-box .b-border-box{border:1px solid #dedede;padding:20px;max-height:320px;overflow-y:auto}
+.b-privacy-box .b-privacy-title{font-size:1.125rem;margin:20px 0 10px 0;font-weight:600}
+.b-privacy-chk-box{display:flex;justify-content:flex-end;margin:20px 0}
+
+/* 대표 > 동의TODAY 갤러리 게시판 */
+.board-gallery-list ul{border-top:2px solid #7587A4}
+.board-gallery-list li{border-bottom:1px solid var(--line-b)}
+.board-gallery-list .item{position:relative;padding:20px;display:flex;gap:20px}
+.board-gallery-list .board-img{width:230px;aspect-ratio:3/2;overflow:hidden;flex-shrink:0}
+.board-gallery-list .article-chk{position:absolute;top:0;left:0}
+.board-gallery-list .txt{flex-grow:1}
+.board-gallery-list .board-subject{display:block;font-size:1.25rem;font-weight:600}
+.board-gallery-list .board-con{-webkit-line-clamp:3;height:3.6em}
+.board-gallery-list .infor{display:flex;align-items:center;flex-wrap:wrap;color:#666666;margin:20px 0;font-size:.875em}
+.board-gallery-list .date{padding-left:20px;background:url('/_res/deu/_share/img/board/ico-clock.png') left center no-repeat}
+.board-gallery-list .name{position:relative;padding-left:20px;background:url('/_res/deu/_share/img/board/ico-pen.png') 20px center no-repeat;padding:0 20px 0 40px;margin:0 20px}
+.board-gallery-list .name::before{position:absolute;right:0;top:4px;width:1px;height:12px;content:"";background-color:#8E8E8E;}
+.board-gallery-list .name::after{position:absolute;left:0;top:4px;width:1px;height:12px;content:"";background-color:#8E8E8E;}
+.board-gallery-list .hit{padding-left:20px;background:url('/_res/deu/_share/img/board/ico-ck.png') left center no-repeat}
+
+/* book 용 갤러리 게시판 */
+.board-gallery-pdf-ul{display:flex;gap:20px;flex-wrap:wrap}
+.board-gallery-pdf .item{width:calc(25% - 15px);border:1px solid #efefef}
+.board-gallery-pdf .item a{display:block;background-color:#efefef}
+.board-gallery-pdf .item a:hover{background-color:#225ba0;color:#fff}
+.board-gallery-pdf .con{position:relative;padding:20px;height:100px}
+.board-gallery-pdf .board-date{opacity:.7;font-size:.9em;position:absolute;bottom:20px;right:20px}
+
+.b-write-reply-box{display:flex;flex-direction:column;gap:10px;padding:20px 0}
+.reply-content-count{background:url('/_res/deu/www/img/sub/ico-comment.png') left center/28px no-repeat;padding-left:40px}
+.b-write-reply-box .reply-content-count .ng-binding{color:var(--color-m)}
+.b-reply-id{color:#fff;background-color:var(--color-h);padding:2px 10px;border-radius:5px;display:inline-block;margin:10px 0}
+.b-write-reply-box .write-reply-etc-box{display:flex;justify-content:flex-end;gap:20px;align-items:center;margin-top:10px}
+.b-btn-replay-box ul{display:flex;gap:5px;justify-content:flex-end;margin:20px 0}
+.b-btn-reply{background:url('/_res/deu/_share/img/board/ic_deletw.png') #d30000 10px center no-repeat;border:1px solid #d30000;padding:5px 10px 5px 30px;border-radius:5px;color:#fff}
+.b-btn-reply.b-btn-c-white{background-image:url('/_res/deu/_share/img/ic_write.png');background-color:#fff;color:#333;border:1px solid #E7E7E7}
+.b-btn-reply.b-btn-edit-reply{background-image:url('/_res/deu/_share/img/ic_prev.png');background-size:18px;background-color:#ff9b00;border:1px solid #ff9b00}
+.b-btn-reply.b-btn-reply-dep02{background-image:url('/_res/deu/_share/img/ic_write.png');background-color:#fff;color:#333;border:1px solid #E7E7E7}
+
+/* 답글 소프트웨어융합대학 hidden title type */
+.co-board .b-main-box{margin-bottom:10px}
+.co-board .b-main-box .b-top-box{display:flex;gap:5px;align-items:center;padding:10px;background-color:#f6f7f8;border-bottom:1px solid #dee2e4;justify-content:space-between}
+.co-board .b-main-box .b-etc-box ul{display:flex;gap:10px;font-size:.875rem}
+.co-board .b-main-box .b-etc-box li span:last-child{font-weight:600}
+.co-board .b-main-box .b-top-box .b-writer-box{display:flex;gap:10px}
+.co-board .b-main-box .b-content-box{padding:10px}
+
+ /* Mobile Device */
+@media all and (max-width:640px){
+	.teachList > ul > li .box .btnUpdate{top:42px;right:0;}
+	.teachList > ul > li .box .btnUpdate a{width: 90px;font-size: 14px;line-height: 35px;}	
+	
+	.etc-con .tit{padding:15px}
+	.etc-con .con{padding:15px 0}
+	
+	.board-gallery-list .item{flex-direction:column}
+	.board-gallery-list .board-img{width:100%}
+	.board-gallery-list .infor{margin:10px 0}
+	.board-gallery-list .name{padding:0 10px 0 25px;margin:0 10px;background-position-x:10px;background-size:12px}
+	
+	.board-gallery-pdf .item{width:calc(50% - 10px)}
+	.b-privacy-chk-box .check-box input[type="checkbox"] + label::before{top:0}
+}
+
+/* pdf */
+.fileView a iframe {width: 100%; height: 770px;}
+
+/*Tablet Device*/
+@media all and (max-width:1024px){
+	
+	.fileView a iframe {height: 500px;}	
+	
+}
+
+
+ /* Mobile Device */
+@media all and (max-width:640px){
+	.fileView a iframe {height: 400px;}	
+	.b-category span:not(:empty){margin-left:0}
+}

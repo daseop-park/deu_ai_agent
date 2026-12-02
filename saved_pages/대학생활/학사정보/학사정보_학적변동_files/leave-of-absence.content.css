@@ -1,0 +1,26 @@
+/* 처리절차 (step-flow) */
+.sub-bus-root.step-flow .detail ol{justify-content:center}
+.sub-bus-root.step-flow .detail li{position:relative}
+.sub-bus-root.step-flow .time{width:90px;padding:0;white-space:nowrap;font-size:.875rem;font-weight:500;text-align:center}
+
+.sub-bus-root.step-flow .detail li:not(:last-child) .time::before,
+.sub-bus-root.step-flow .detail li:not(:last-child) .time::after{content:none}
+
+.sub-bus-root.step-flow .detail li:not(:last-child)::before{position:absolute;top:45px;left:calc(50% + 45px);right:calc(-50% + 45px);border-top:1px dashed #A5B8D7;content:"";z-index:0}
+
+.sub-bus-root.step-flow .detail li:not(:last-child)::after{position:absolute;top:45px;left:100%;right:auto;transform:translate(-50%,-50%);width:16px;height:16px;background:url('/_res/deu/www/img/sub/ico-tria.png') center no-repeat;content:"";z-index:1}
+
+.sub-bus-root.step-flow .step-note{position:absolute;top:45px;left:calc(50% + 45px);right:calc(-50% + 45px);height:0;pointer-events:none}
+.sub-bus-root.step-flow .step-note .up{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.875rem;font-weight:600;color:var(--color-h);word-break:keep-all;line-height:1.3}
+
+@media (max-width:640px){
+	.sub-bus-root.step-flow .time{width:70px;border-width:5px;font-size:.75rem}
+	.sub-bus-root.step-flow .detail li:not(:last-child)::before,
+	.sub-bus-root.step-flow .detail li:not(:last-child)::after,
+	.sub-bus-root.step-flow .step-note{top:35px}
+	.sub-bus-root.step-flow .detail li:not(:last-child)::before,
+	.sub-bus-root.step-flow .step-note{left:calc(50% + 35px);right:calc(-50% + 35px)}
+	.sub-bus-root.step-flow .detail li:nth-child(3)::before,
+	.sub-bus-root.step-flow .detail li:nth-child(3)::after{display:none}
+	.sub-bus-root.step-flow .step-note .up{bottom:10px;font-size:.75rem}
+}

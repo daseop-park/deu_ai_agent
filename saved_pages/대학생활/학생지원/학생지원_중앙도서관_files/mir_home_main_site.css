@@ -1,0 +1,1230 @@
+﻿/* Mirtech Co. */
+/* mir_home_main 대진대학교 이용자용 메인 css - copyright all mirtech */
+
+/* 인코딩 설정 */
+@charset "utf-8";
+
+/* Bootstrap Tabs with Slick Hack */
+.tab-content>.tab-pane { display: block; visibility: hidden;} /*display: block;*/
+.tab-content>.tab-pane.active {visibility: visible;}
+.tab-content{position: relative;}
+.tab-pane:not(:first-child){position: absolute;width: 100%;height: 100%;top: 0;left: 0;}
+/* Hack Ends */
+
+/* 모바일 설정 =========================================================================== */
+
+a:hover, a:focus{text-decoration:none;}
+
+/* header 설정 ************************************************************************** */
+/* main 전용 header */
+
+/* main 설정 **************************************************************************** */
+
+/* PC 설정 =============================================================================== */
+    
+/**** 검색창 ****/
+#main_search{
+    width: 100%; height: 200px;
+    background: #f2e9e2;
+    background-size: cover;
+    position: relative;
+    display: none;
+}
+#main_search .search_box{
+    width: 100%; height: 170px;
+    background: rgba(0,0,0,0.4);
+    position: absolute;
+    z-index: 10;
+    bottom: 0;
+    padding: 20px 0;
+}
+.search_content{
+    width: 100%; height: auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow:none;
+}
+.search_content .nav-tabs {margin-bottom: 3px; border-bottom: none;}
+.search_content .nav-tabs li {
+	font-size: 15px;
+    padding-top: 15px;
+}
+.search_content .nav-tabs li a > i{
+    display: none;
+}
+
+.search_content .nav-tabs li.EDS {padding-top: 0;}
+.search_content .EDS a {
+	display: block;
+	width: 120px;
+	height: 45px;
+	position: relative;
+    overflow: hidden;
+}
+
+.search_content .EDS a img {
+	width: 124px;
+	position: absolute;
+    top: -12px;
+    left: 0;
+}
+
+/* 배경화면 슬라이드
+#visual_img{
+    width: 100%; height: 400px;
+    position: relative;
+    z-index: 1;
+}
+#visual_img li{
+	width: 100%; height: 400px;
+}
+#visual_img li:first-child{
+	background: url(../../images/ko/page_main/visual_img01.jpg) no-repeat top center;
+    background-size: cover;
+}
+#visual_img li:nth-child(2){
+	background: url(../../images/ko/page_main/visual_img02.jpg) no-repeat top center;
+    background-size: cover;
+}
+#visual_img li:last-child{
+	background: url(../../images/ko/page_main/visual_img03.jpg) no-repeat top center;
+    background-size: cover;
+}*/ 
+.rslides {
+  position: relative;
+  list-style: none;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  }
+.rslides li {
+  position: absolute;
+  display: none;
+  width: 100%;
+  left: 0;
+  top: 0;
+  }
+.rslides li:first-child {
+  position: relative;
+  display: block;
+  float: left;
+  }
+
+
+/**** 메인****/
+
+/* 메인 레이아웃 */
+#main{
+    width: 100%; height: auto; 
+    background: #ffffff;
+}
+#main .main_box{
+    width: 100%; height: auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0px 25px 0px;
+}
+#main .main_box h3{
+    width: 100%;
+    font-size: 18.5px;
+    font-weight: bold;
+    color: #0b2e59;
+    display: inline-block;
+    border-bottom:2px solid #1b4285;
+    padding-top:2px;
+    padding-bottom:10px;
+    font-family: 'Noto Sans KR',sans-serif;
+}
+
+
+
+
+/*  공통 */
+section article h2{
+    font-size: 20px;
+    width: 100%;
+    padding-bottom: 7px;
+    letter-spacing: -0.025em;
+    position:relative;
+}
+section article h2:after{
+    display: block;
+    content:""; 
+    width: 100%;
+    position: absolute;
+    left: 0; bottom:-1px;
+    height:2px;
+    background:linear-gradient(135deg, #002156 0%,#0075a6 100%);
+}
+section article h2 .more_btn{
+    float: right;
+    margin-top: 3px;
+}
+
+
+
+/**** 투데이 ****/
+#main_libtoday{
+    width: 310px;
+    height: 340px;
+    float: left;
+    margin-right:30px;
+}
+#main_libtoday .libtoday_content{
+    width:310px; height:310px;
+    margin-top:1px;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider{
+        width: 310px;
+        margin: 0 auto;
+        padding-top: 35px;
+        position: relative;
+        }
+        section #main_libtoday .libtoday_content .libtoday_slider div{
+            width: 310px;
+            height:265px;
+            }
+            section #main_libtoday .libtoday_content .libtoday_slider div a{
+                display: block;
+                }
+                section #main_libtoday .libtoday_content .libtoday_slider div a img{
+                    width: 310px;
+                    height: 200px;
+                    box-sizing:border-box;
+                    border:15px solid #f1f0f0;
+                }
+                section #main_libtoday .libtoday_content .libtoday_slider div a span{
+                    font-size:16px;
+                    font-weight:bold;
+                    display:block;
+                    width: 94%;
+                    margin:5px auto 0 auto;
+                    text-align:center;
+                    line-height:1.2em;
+                    max-height:2.4em;
+                    overflow:hidden;
+                }
+                .line-clamp:before{
+                    content: "";
+                    position: absolute;
+                    right: 0;
+                    bottom: 0;
+                }
+                .line-clamp:after{
+                    content: "";
+                    position: absolute;
+                    right: 0;
+                    width: 1em;
+                    margin-top: 0.2em;
+                    background: white;
+                }
+
+
+/*인디게이터*/
+section #main_libtoday .libtoday_content .libtoday_slider .slick-dots{
+    width: auto;
+    position: absolute;
+    top: -33px;
+    right: 15px; height: 35px;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider .slick-dots li{
+        margin: 0px;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider .slick-dots li button{
+        content: "";
+        width: 10px;
+        height: 10px;border-radius: 25px;
+        background:#cecece;
+        opacity:1;
+        margin:0; font-size: 0px;
+        }
+        section #main_libtoday .libtoday_content .libtoday_slider .slick-dots li.slick-active button{
+            background:#0057a6;
+        }
+.slick-dots li button:before,
+.slick-dots li.slick-active button:before {
+    color: transparent;
+}
+
+
+
+
+
+
+/**** 공지사항 ****/
+#main_notice{
+    width:520px; height: 340px;
+    float: left;
+    position: relative;
+    margin-right:30px;
+}
+
+#main_notice  .notice_list{
+    width: 100%;
+}
+#main_notice  .notice_list li{
+    width: 100%;
+    height: 47px;
+    border-bottom: 1px solid #f1f0f0;
+    padding: 14px 0 10px 8px;
+    position: relative;
+    margin:0 10px; font-size: 14px;
+}
+#main_notice .notice_list li:last-child{
+    margin-bottom: 0;
+    border-bottom:0px;
+}
+#main_notice  .notice_list li:after{
+    content:"";
+    display: block;
+    clear: both;
+}
+#main_notice  .notice_list li a{
+    width: 80%;
+    display: block;
+    float: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+#main_notice  .notice_list li a:hover{
+    color: #364db4;
+}
+
+#main_notice  .notice_list li .notice_date{
+    float: right;
+    width: 18%;
+    font-size: 14px;
+    color: #8b8b8b;
+    letter-spacing: -1px;
+    text-align: right;
+}
+#main_notice .tab-content{
+    margin-top:18px;
+}
+#main_notice .tab-content .notice_list li:before{
+    content: "";
+    width: 3px; height: 3px;
+    display: block;
+    background: #888888;
+    position: absolute;
+    top: 24px;
+    left: 0px;
+}
+
+
+
+
+
+/**** 퀵메뉴 ****/
+#main_quickmenu{
+    width: 310px; height: 340px;
+    float:left;
+}
+#main_quickmenu .quickmenu_list{
+    width: 100%; height: auto;
+    margin-top: 30px;
+}
+
+#main_quickmenu .quickmenu_list li{
+    width: 33.3%;
+    float: left;
+    position: relative;
+    margin-bottom: 25px;
+    transition:all ease-out 0.3s;
+}
+#main_quickmenu .quickmenu_list li a{
+    display: block;
+    transition: 0.3s all;
+}
+#main_quickmenu .quickmenu_list li:nth-child(2):hover,
+#main_quickmenu .quickmenu_list li:nth-child(7):hover,
+#main_quickmenu .quickmenu_list li:nth-child(9):hover {
+	transform:translateY(-10px);
+}
+#main_quickmenu .quickmenu_list li:nth-child(2) a,
+#main_quickmenu .quickmenu_list li:nth-child(7) a,
+#main_quickmenu .quickmenu_list li:nth-child(9) a{
+	color:#0083fd;
+}
+#main_quickmenu .quickmenu_list li:nth-child(2) a:hover span,
+#main_quickmenu .quickmenu_list li:nth-child(7) a:hover span,
+#main_quickmenu .quickmenu_list li:nth-child(9) a:hover span{
+	color:#0083fd;
+}
+#main_quickmenu .quickmenu_list li:hover a{
+}
+#main_quickmenu .quickmenu_list li a img{
+    display: block;
+    margin: 0 auto;
+}
+#main_quickmenu .quickmenu_list li a span{
+    display: block;
+    width: auto;
+    text-align: center;
+    margin-top: 5px;
+}
+#main_quickmenu .quickmenu_list li a:hover span{
+    color: #0057a6;
+    text-decoration: underline;
+ 
+}
+
+
+
+/**** 이용시간 ***/
+#main_timeguide{
+    width: 310px; height:280px;
+    float: left;
+    margin: 30px 30px 0 0;
+}
+section #main_timeguide .nav-tabs li{
+    margin:0px 20px 0 0;
+}
+section #main_timeguide .nav-tabs li.active{
+    border-bottom: 2px solid #169ed9 ;  
+    position: relative;
+    z-index: 10;
+    }
+    section #main_timeguide .nav-tabs li a{
+        background: none;
+        border: none;
+        margin: 0;
+        padding: 0;
+        color: #b1aeae;
+        display: block;
+        height: 29px;
+        font-size: 20px;
+        line-height: 1;
+        }
+        section #main_timeguide .nav-tabs li.active a{
+            background: none;
+            border: none;
+            color: #353535;
+        }
+        section #main_timeguide .nav-tabs li:first-child a:after{
+            content: "|";
+            color: #353535;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 85px;
+        }
+section #main_timeguide h2:after{
+    top: 29px;
+}
+#main_timeguide  .more_btn{
+    position: absolute;
+    top: -0px;
+    right: 0;
+    margin-top: 0px;
+}
+
+/* 이용시간 내용 */
+section #main_timeguide .timeguide_list>li{
+    width: 100%;
+    height:80px;
+    border-bottom: 1px solid #f1f0f0;
+}
+section #main_timeguide .timeguide_list>li:last-child{
+    border: none;
+    }  
+    section #main_timeguide .timeguide_list .timeguide_icon{
+        width: 95px;
+        float: left;
+        margin-top: 23px;
+        }
+        section #main_timeguide .timeguide_list .timeguide_icon img{
+            display: block;
+            width: auto;
+            margin: 0 auto;
+        }
+        section #main_timeguide .timeguide_list .timeguide_icon span{
+            display: block;
+            font-size: 14px;
+            text-align: center;
+        }
+    section #main_timeguide .timeguide_list .timeguide_time{
+        width: 180px;
+        float: left;
+        margin: 23px 0 0 15px;
+        font-size: 14px;
+        color:#9d9d9d;
+        }
+        section #main_timeguide .timeguide_list .timeguide_time li span{
+            float: right;
+            color: #353535;
+        }
+/* 도서관 일정 내용*/
+.schedule_list{
+    width: 290px;
+    margin: 0 auto;
+}
+.schedule_list li{
+    width: 290px;
+    padding: 15px 0;
+    clear: both;
+}
+.schedule_list li .schedule_list_border{
+    display: block;
+    float: left;
+    height: 55px;
+    background-color: #004786;
+    width: 3px;
+}
+.schedule_list li:nth-child(2n) .schedule_list_border{
+    background-color:#169ed9;
+}
+.schedule_list .schedule_list_date{
+    float: left;
+    width: 27.5%;
+    height: 55px;
+}
+.schedule_list li span{
+    display: block;
+    width: auto;
+    margin: 0 auto;
+    text-align: center;
+}
+.schedule_list .schedule_list_date .year_month{
+    font-size:12px;
+}
+.schedule_list .schedule_list_date .date{
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 18px;
+}
+.schedule_list .schedule_list_date .day{
+    font-size:15px;
+    line-height: 26px;
+}
+
+.schedule_list .schedule_list_content{
+    float: left;
+    width: 71%;
+    height: 40px;
+    margin-top: 9px;
+    border-left: 1px solid #f1f0f0;
+    position: relative;
+    padding-left: 10px;
+}
+.schedule_list .schedule_list_content .time{
+    font-size: 12px;
+    color: #665143;
+    text-align: left;
+}
+.schedule_list .schedule_list_content .content{
+    font-size: 13px;
+    letter-spacing: -0.05em;
+    text-align: left;
+    margin: 0;
+    width: calc(100% - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.schedule_list .schedule_list_content .schedule_btn{
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    width: 18px;
+    height: 18px;
+    top: 50%;
+    right: 0;
+    margin-top: -9px;
+}
+
+
+/**** 신착자료  ****/
+#main_booklist{
+    width: 520px; height: 280px;
+    float: left;
+    position: relative;
+    margin: 30px 30px 0 0;
+}
+ #main_booklist h2 .more_btn{
+ 	position:absolute;
+ 	right:0px;
+ 	top:-3px;
+ }
+/* 탭 설정 */
+#main_booklist .nav-tabs li{
+    margin:0px 20px 0 0;
+}
+#main_booklist .nav-tabs li.active{
+    border-bottom: 2px solid #169ed9;
+    position: relative;
+    z-index:10;
+}
+#main_booklist .nav-tabs li.active a{
+    background: none;
+    border: none;
+    color:#353535;
+}
+#main_booklist .nav-tabs li a{
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: block;
+    height: 29px;
+    font-size: 20px;
+    color:#b1aeae;
+    line-height: 1;
+}
+#main_booklist .nav-tabs li a:after{
+    content: "|";
+    color: #353535;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 85px;
+}
+#main_booklist .nav-tabs li:nth-child(2) a:after{
+    left: 105px;
+}
+#main_booklist .nav-tabs li:nth-child(3) a:after{
+    left: 108px;
+}
+ #main_booklist .nav-tabs li:last-child a:after{
+    content: "";
+    color: #353535;
+    display: none;
+    position: absolute;
+}
+section #main_booklist h2:after{
+    top: 29px;
+}
+
+
+
+#main_booklist .tab-content{
+    margin: 20px 0 0 0;
+}
+/* 신착자료 - 추천자료 Slick 위치 및 버튼 설정 */
+.booklist_slider{
+    width: 480px;
+    margin: 0 auto;
+    padding-top: 25px;
+    position: relative;
+}
+.booklist_slider button{
+    background: none;
+    border: none;
+    z-index: 7;
+}
+.booklist_slider .prev_btn{
+    position: absolute;
+    top: 85px;
+    left: -10px;
+}
+.booklist_slider .next_btn{
+    position: absolute;
+    top: 85px;
+    right: -10px;
+}
+.booklist_box, .slick-slide{
+}
+.booklist_box a{
+}
+.booklist_box img{
+    width: 90px;
+    height: 120px;
+    display: block;
+    margin: 0 auto;
+    border:1px solid #cccccc;
+    /*box-shadow: 0px 7px 15px 1px rgba(0,0,0,0.13);*/
+}
+.booklist_box span{
+    display: block;
+    text-align: center;
+    width: 100%;
+    max-width: 125px;
+    margin: 0 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.booklist_box a:hover span{
+    text-decoration: underline;
+}
+.booklist_box .booktitle{
+    font-size: 14px;
+    color: #231f20;
+    margin-top: 5px;
+}
+.booklist_box .bookwriter{
+    font-size: 13px;
+    color: #9d9d9d;
+}
+
+
+
+/**** 팝업 ****/
+#main_popup{
+    width: 310px; height: 280px;
+    float: left;
+    position: relative;
+    padding: 0 !important;
+    overflow: hidden;
+    margin-top:30px;
+    
+}
+article#main_popup h2:after{
+    display:none;
+}
+#main_popup .popup_slider a{
+    display: block;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+}
+#main_popup .slick-slide img{
+    width: 100%;
+    height: 230px;
+}
+#main_popup .popup_slider{
+    width: 310px;
+    height: 230px;
+}
+#main_popup .popup_slider .slick-dots{
+    width: auto;
+    height: 35px;
+    position: absolute;
+    top: -33px;
+    right: 0px;
+}
+#main_popup .popup_slider .slick-dots li{
+    width: 15px; height: 15px;
+    margin: 0 5px 0 0;
+}
+#main_popup .popup_slider .slick-dots li button:before{
+    display: none;
+}
+#main_popup .popup_slider .slick-dots li button{
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 25px;
+    background: #cecece; 
+    opacity: 1;
+    margin: 0;
+}
+#main_popup .popup_slider .slick-dots li.slick-active button{
+    background: #0057a6; 
+}
+
+
+/* 전자자료 바로가기 */
+#main_eresource{
+    width: 1200px;
+    height: auto;
+    margin: 20px auto 3em auto;
+    clear: both;
+    position: relative;
+    }
+    #main_eresource .eresource_border{
+        width: 100%;
+        height: 2px;
+        background: #001f54; /* Old browsers */
+        background: -moz-linear-gradient(-45deg, #001f54 0%, #0084ff 100%); /* FF3.6-15 */
+        background: -webkit-linear-gradient(-45deg, #001f54 0%,#0084ff 100%); /* Chrome10-25,Safari5.1-6 */
+        background: linear-gradient(135deg, #001f54 0%,#0084ff 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#001f54', endColorstr='#0084ff',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+        transition: all 0.2s;
+        }
+        #main_eresource .eresource_border_selected{
+            transform: scaleY(15);
+        }
+    #main_eresource h2.eresource_title{
+        box-sizing: content-box;
+        position: relative;
+        border: none;
+        font-size: 20px;
+        font-weight: bold;
+        background: #ffffff;
+        width: 180px;
+        color: #001f54;
+        padding: 0 5px 0 4px;
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        margin-left: -90px;
+        cursor: pointer;
+        transition: all 0.3s;
+        }
+        #main_eresource h2.eresource_title_selected{
+            background-color: rgba(255, 255, 255, 0);
+            color: #ffffff;
+        }
+        #main_eresource h2.eresource_title:after{
+            content: "";
+            display: block;
+            width: 0;
+            height: 0;    
+            border: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid #0084ff;
+            position: absolute;
+            top: 8px;
+            left: 173px;
+            transition: all 0.3s;
+        }
+        #main_eresource h2.eresource_title_selected:after{
+            border-top: 5px solid #ffffff;
+            transform: rotateX(180deg);
+        }
+
+    #main_eresource .eresource_content{
+        width: 100%;
+        height: 70px;
+        margin-top: 30px;
+        background: #fafafa;
+        overflow:hidden;
+        }
+        #main_eresource .eresource_content .eresource_slider{
+            width: 95%;
+            height: 60px;
+            margin: 0 auto;
+            position: relative;
+            top: 10px;
+            }
+            #main_eresource .eresource_content .eresource_slider button{
+                background:none;
+                border: none;
+                z-index: 999;
+            }
+            #main_eresource .eresource_content .eresource_slider .prev_btn{
+                position: absolute;
+                top: 15px;
+                left: -30px;
+            }
+            #main_eresource .eresource_content .eresource_slider .next_btn{
+                position: absolute;
+                top: 15px;
+                right: -30px
+            }
+            #main_eresource .eresource_content .eresource_slider .slick-slide{
+                margin: 0 10px;
+                height: 50px;
+            }
+            #main_eresource .eresource_content .eresource_slider div img{
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: 1px solid #f7f7f7;
+            }
+
+
+/* 배너 */
+#main_banner{
+    width: 100%; height: 70px;
+    background: #ffffff;
+    border-top:1px solid #d1d1d1;
+}
+.banner_slider{
+    width: 90%; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 10px;
+}
+.banner_slider .slick-slide{
+    text-align: center;
+}
+.banner_slider button{
+    width: 30px; height: 30px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    position: absolute;
+    top: 15px;
+    z-index: 2;
+}
+.banner_slider button img{
+    width: 30px; height: 30px;
+}
+.banner_slider .prev_btn{
+    left: 0px;
+}
+.banner_slider .next_btn{
+    right: 0px;
+}
+
+/* 태블릿 설정 =========================================================================== */
+@media only screen and (max-width:1216px){
+	/**** 도서리스트 ****/
+	#main_booklist .nav-tabs li a{
+		font-size:15px;
+	}
+	#main_booklist .nav-tabs li a:after{
+		left:62px;
+	}
+	section #main_booklist .nav-tabs li:nth-child(2) a:after{
+		left:75px;
+	}
+	section #main_booklist .nav-tabs li:nth-child(3) a:after{
+		left:76px;
+	}
+}
+
+@media only screen and (max-width:1200px){
+
+
+    
+    /**** 메인 레이아웃 ****/
+    #main{
+        width: 100%;
+        height: auto;
+    }
+    #main .main_box{
+        padding: 20px 10px;
+    }
+    
+/**** 검색창 ****/
+    #main_search{
+        width: 100%; height: 140px;
+        background: #ffffff;
+        background-size: cover;
+        position: relative;
+        display: block;
+    }
+    #main_search .search_box{
+        height:140px;
+        background: transparent;
+        /* padding:55px 0px 10px 0px; */
+        padding: 30px 0px 10px 0px;
+    }
+    .nav-tabs{
+        border-bottom: 0px;
+    }
+
+
+    .search_box .search_content{
+        width: 85%;
+    }
+    .search_box .search_content input{
+        width: 100%;
+    }
+    .search_content .nav-tabs li.active a{
+        border: 0px;
+        background-color: #ffffff;
+    }
+    .search_box .search_content button{
+    }
+    .search_box .search_content button .fa-search{
+    }
+
+    
+    /**** 투데이 ****/
+    #main_libtoday{
+        width: 50%;
+        padding-right:10px;
+        margin-right:0px;
+    }
+    #main_libtoday .libtoday_content{
+        width: 100%;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider{
+        width: 100%;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider div{
+        width: 100%;
+    }
+    section #main_libtoday .libtoday_content .libtoday_slider div a {
+        text-align: center;
+    }
+
+    /**** 공지사항 ***/
+    #main_notice{
+        width: 50%;
+        margin-right: 0px;
+    }
+    #main_notice .notice_list li{
+        margin: 0px;
+    }
+
+
+    /**** 퀵메뉴 ****/
+    #main_quickmenu{
+        width: 50%;
+        margin: 30px 0 0 0;
+        padding-right:10px;
+    }
+ 
+
+    /**** 이용시간 ****/
+    #main_timeguide{
+        width: 50%;
+        margin: 30px 0px 0 0;
+        height: 340px;
+    }
+    #main_timeguide .timeguide_list div.timeguide_icon{
+        width: 20%;
+    }
+    #main_timeguide .timeguide_list div.timeguide_time{
+        width: 80%;
+        margin: 23px 0 0 0px;
+    }
+    
+
+
+
+    /**** 도서리스트 ****/
+    #main_booklist{
+        clear: both;
+        width: 50%;
+        margin: 0px 0 0 0;
+        padding-right: 10px;
+    }
+    #main_booklist .booklist_slider{
+        width: 100%;
+    }
+    .booklist_slider .next_btn{
+        right: -10px;
+    }
+    .booklist_slider .prev_btn{
+        left: -10px;
+    }
+
+
+    /**** 팝업존 ****/
+    #main_popup{
+      width: 50%;
+      margin-right: 0px;
+      margin-top: 0px;
+    }
+    #main_popup .popup_slider{
+        width: 100%;
+    }
+    
+    
+    
+    /**** 전자자료 바로가기 ****/
+    #main_eresource{
+        width: 100%;
+    }
+    #main_eresource .eresource_border{
+        width: 98%;
+        margin: 0 auto;
+    }
+    #main_eresource .eresource_content{
+        width: 98%;
+        margin: 30px auto 0 auto;
+    }
+
+    /**** 배너 ****/
+    #main_banner{
+    }
+    #main_banner .banner_list{
+        width: 100%;
+        height: auto;
+    }
+    .banner_slider{
+        width: calc(100% - 80px);
+        position: relative;
+    }
+    .banner_slider .prev_btn{
+        top: 20px; left: -25px;
+    }
+    .banner_slider .next_btn{
+        top: 20px; right: -25px;
+    }
+    
+    /**** 사이트맵 ****/
+    #main_sitemap{
+        display: none;
+    }
+
+}
+
+
+
+/* 모바일 설정 =========================================================================== */
+
+@media only screen and (max-width: 768px){
+
+    /**** 검색창 ****/
+
+    #main_search .search_box{
+        /* height: 100px; */
+        height: 110px;
+        padding: 10px 10px;
+    }
+    .search_box .search_content{
+        width: 100%;
+    }
+    .search_content .search_guide{
+        font-size: 12px;
+        margin-top: 3px;
+        line-height: 1em;
+        letter-spacing: -0.03em;
+    }
+    
+
+    #main .main_box{
+        display: flex;
+        flex-direction:column;
+    }
+
+    /**** 투데이 ****/
+    #main_libtoday{
+        width: 100%;
+        padding-right: 0px;
+        order: 3;
+    }
+
+
+
+
+
+    /**** 공지사항 ****/
+    #main_notice{
+        width: 100%;
+        order: 2;
+    }
+    
+
+
+    /**** 퀵메뉴 ****/
+    #main_quickmenu{
+        width: 100%;
+        padding-right: 0px;
+        order: 1;
+    }
+
+    /**** 이용시간 ****/
+    #main_timeguide{
+        order: 3;
+        width: 100%;
+
+    }
+    
+
+    /**** 도서 리스트 ****/
+    #main_booklist{
+        width: 100%;
+        margin: 0;
+        order: 4;
+    }
+
+
+
+    /**** 팝업 ****/
+    #main_popup{
+        width: 100%;
+        height: auto;
+        margin: 0 0 0px 0;
+        float: none;
+        order: 6;
+    }
+    #main_popup .popup_slider{
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+    }
+    #main_popup .popup_slider .slick-slide{
+        width: 100%; height: auto;
+        box-sizing: border-box;
+        background: transparent;
+    }
+    #main_popup .popup_slider div{
+        height: auto;
+        margin: 0 auto;
+    }
+    #main_popup  .popup_slider .slick-slide img{
+        width: 100%;
+        height: 260px;
+    }
+section #main_libtoday .libtoday_content .libtoday_slider div a img
+
+    /**** 전자자료 바로가기 ****/
+    #main_eresource .eresource_content .eresource_slider .prev_btn{
+        position: absolute;
+        top: 15px;
+        left: -20px;
+    }
+    #main_eresource .eresource_content .eresource_slider .next_btn{
+        position: absolute;
+        top: 15px;
+        right: -20px;
+    }
+
+
+    /**** 배너 ****/
+    #main_banner{
+        width: 100%;
+        height: auto;
+    }
+    .banner_slider{
+        padding: 10px 0;
+    }
+    .banner_slider .next_btn,
+    .banner_slider .prev_btn{
+        top: 17px;
+    }
+
+}
+
+
+/* 작은 모바일 설정 =========================================================================== */
+@media only screen and (max-width: 440px){
+     
+    #main_booklist .nav-tabs{
+        width: calc(100% - 15px);
+    }
+    #main_booklist div .more_btn{
+        top: -70px;
+    }
+}
+
+@media only screen and (max-width: 420px){
+	
+	/* EDS */
+	.search_content .nav-tabs {position: relative;}
+	.search_content .nav-tabs li.EDS {
+		position: absolute;
+    	top: -35px;
+    	right: 0;
+    }
+
+    /**** 퀵메뉴 ****/
+    #main_quickmenu{
+        /* height: 500px; */
+        height: 540px;
+    }
+    #main_quickmenu .quickmenu_list li{
+        width: 50%;
+    }
+    #main_quickmenu .quickmenu_list li:nth-child(even):after{
+        display: none;
+    }
+    /**** 배너 ****/
+    #main_banner{
+        width: 100%;
+       /* height: 140px;*/
+    }
+    #main_banner .banner_list{
+        height: 140px;
+    }
+    #main_banner .banner_list li{
+        float: left;
+        width: 25%;
+        margin-top: 20px;
+    }
+    #main_banner .banner_list li:nth-child(5){
+        clear: both;
+    }
+    #main_banner .banner_list li a{
+        display: block;
+        margin: 5px;
+    }
+    #main_banner .banner_list li a img{
+        width: 100%;
+        height: 30px;
+    }
+}

@@ -1,0 +1,327 @@
+body {
+	background:#ffffff  none repeat scroll 0 0;
+	margin:0px;
+	padding:0; 
+}
+#alert-InBox { 
+	padding-top:15px;
+	background-image: url(/resources/images/alert/bg-box-top.png);
+	background-position: top left;
+	background-repeat: no-repeat;
+}
+#alert-BoxContent {
+	background: url(/resources/images/alert/bg-box-body.png) top left repeat-y;
+  	padding: 10px 40px;
+}
+#alert-Box { 
+	padding-bottom:24px; 
+	background: url(/resources/images/alert/bg-box-bottom.png) bottom left no-repeat;
+}
+#alert-BoxContenedor {  
+	padding: 0px 0px 0px 70px;  
+	text-align: left;
+	font-family:dotum, tahoma;
+	font-size:13px;
+}
+#alert-Buttons{
+	text-align:right;
+}
+
+/*
+#alert-Buttons input{  
+	width:67px;
+	height:22px;
+	background:url(/wm1.0/images/button/btn_sure.gif) top left no-repeat;
+	border:0px;
+	cursor:pointer;
+}
+*/
+
+#BoxAlertBtnOk {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	background: url(/resources/images/button/btn_sure2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#BoxConfirmBtnOk {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	background: url(/resources/images/button/btn_sure2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#BoxConfirmBtnCancel {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	background: url(/resources/images/button/btn_cancel2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#BoxAlertBtnOk.en {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	/* 	background:url(/resources/images/locale/en/button/btn_sure2.gif) top left no-repeat; */
+	background: url(/resources/images/locale/en/button/btn_sure2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#BoxConfirmBtnOk.en {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	/* 	background:url(/resources/images/locale/en/button/btn_sure2.gif) top left no-repeat; */
+	background: url(/resources/images/locale/en/button/btn_sure2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#BoxConfirmBtnCancel.en {
+	width: 67px;
+	height: 22px;
+	margin-top: 10px;
+	background: url(/resources/images/locale/en/button/btn_cancel2.gif) top left no-repeat;
+	border: 0px;
+	cursor: pointer;
+}
+
+#alert-Box .BoxAlert {
+	background: url(/resources/images/alert/warning.png) top left no-repeat;
+}
+
+#alert-Box .BoxConfirm {
+	background: url(/resources/images/alert/notice.png) top left no-repeat;
+}
+
+.MobileAppBtn { 
+       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=1)"; /* IE 8 */
+       filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=1); /* IE 7 and olders */
+       opacity: .01;
+       display:inline-block;
+       width:88px;
+       height:36px;
+       background-color:white;
+}
+
+
+button.no-border {
+	border:0;
+}
+
+button.no-background {
+	background-color: transparent;
+}
+
+/*260109 추가 메인 알럿 css 제어  */
+.alert_box,
+#alert-InBox,
+#alert-Box,
+#alert-BoxContent,
+#alert-Box .BoxConfirm {
+  background: none;
+  font-family: "Pretendard";
+}
+
+.alert_box,
+#alert-Box {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  -o-transform: translate(-50%, -50%);
+}
+.alert_btn_ok,
+#BoxAlertBtnOk,
+#BoxConfirmBtnOk,
+#AlertBtnOk{
+  background: url(/resources/images/new/a_ok_ko.svg) !important;
+  border-radius: 5px;
+  padding: 12px 36px;
+  display: inline-block;
+  width: 96px !important;
+  height: 40px !important;
+  line-height: 1;
+  border: none;
+  background-color: transparent;
+  margin-top: 20px;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+.alert_btn_ok.en,
+#BoxAlertBtnOk.en,
+#BoxConfirmBtnOk.en,
+#AlertBtnOk.en
+ {
+  background-image: url(/resources/images/new/a_ok_en.svg) !important;
+  height: 40px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.alert_btn_no,
+#BoxConfirmBtnCancel,
+#AlertBtnCANCEL{
+  background: url(/resources/images/new/a_cancel_ko.svg) !important;
+  border-radius: 5px;
+  padding: 12px 36px;
+  display: inline-block;
+  width: 96px !important;
+  height: 40px !important;
+  line-height: 1;
+  border: none;
+  background-color: transparent;
+  margin-top: 20px;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+.alert_btn_no.en,
+#BoxConfirmBtnCancel.en,
+#AlertBtnCANCEL.en{
+  background-image: url(../img/a_cancel_en.svg) !important;
+  height: 40px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+#alert-Buttons {
+  text-align: center;
+}
+#alert-Box .BoxAlert {
+  background: none;
+}
+
+#alert-BoxContent {
+  background: url(/resources/images/new/i_alret_blue.svg) no-repeat center 36px #ffffff;
+  border-radius: 5px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.2);
+  padding: 86px 36px 36px 36px;
+  font-family: "Pretendard" !important;
+}
+
+.alert_bg {
+  background: url(/resources/images/new/i_alret_blue.svg) no-repeat center 36px #ffffff;
+  border-radius: 5px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.2);
+  padding: 86px 36px 36px 36px;
+  max-width: 400px;
+  margin: auto;
+  font-family: "Pretendard" !important;
+}
+
+#alert-BoxContent h2 {
+  color: #000;
+  text-align: center;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  font-family: "Pretendard";
+  margin-top: 20px;
+}
+
+#alert-BoxContent p {
+  color: #000 !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  font-family: "Pretendard" !important;
+  margin-top: 0 !important;
+}
+
+#alert-BoxContent b {
+  color: #3c71d7 !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  font-family: "Pretendard" !important;
+  margin-top: 0 !important;
+}
+#alert-BoxContenedor {
+  padding-left: 0;
+  font-family: "Pretendard" !important;
+}
+
+.alert_innner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+}
+.alert_innner h2 {
+  color: #2d2d2d;
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+.alert_innner p{
+  color: #2d2d2d;
+  text-align: center;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+/* 알럿 추가 */
+.alert-InBox,
+.alert-Box,
+.alert-BoxContent,
+.alert-Box {
+  background: none;
+  font-family: "Pretendard";
+}
+
+.alert-Box .BoxAlert {
+  background: none;
+}
+
+.alert-BoxContent {
+  background: url(/resources/images/new/i_alret_blue.svg) no-repeat center 36px #ffffff;
+  border-radius: 5px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.2);
+  padding: 86px 36px 36px 36px;
+  font-family: "Pretendard" !important;
+}
+
+.alert-BoxContent h2 {
+  color: #000;
+  text-align: center;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  font-family: "Pretendard";
+  margin-top: 20px;
+}
+.alert-BoxContent p {
+  color: #000 !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  font-family: "Pretendard" !important;
+  margin-top: 0 !important;
+}
+.alert-BoxContenedor {
+  padding-left: 0;
+  font-family: "Pretendard" !important;
+}

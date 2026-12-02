@@ -1,0 +1,453 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0024)https://photo.deu.ac.kr/ -->
+<html xml:lang="ko" lang="ko" xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=2, user-scalable=yes">
+<meta http-equiv="cleartype" content="on">
+<title>동의대학교 포토DB</title>
+<link rel="stylesheet" href="./동의소식_갤러리_files/base.css" type="text/css">
+<link rel="stylesheet" href="./동의소식_갤러리_files/layout.css" type="text/css">
+<link rel="stylesheet" href="./동의소식_갤러리_files/content.css" type="text/css">
+<script type="text/javascript">
+ var str = self.location.href;
+  if ('https://' != str.substring(0, 8)) {
+    self.location = str.replace('http://', 'https://');
+  }
+</script>
+<script type="text/javascript" src="./동의소식_갤러리_files/jquery.js"></script>
+
+    <script type="text/javascript">
+        function changeMonth(obj) {
+            document.getElementById("hdnMonth").value = obj;
+
+            for(var i=0; i < 13; i++) {
+                document.getElementById("Month" + i).className = "";
+            }
+            document.getElementById("Month"+obj).className = "on"; 
+        }
+
+        function SearchReset() {
+           
+            var obj = document.getElementById("SearchNum");
+            var num = obj.length;
+            for (var i = 0; i < num; i++) {
+                if ("8" == obj.options[i].value) {
+                    obj.options[i].selected = true;
+                    break;
+                }
+            }
+
+            var obj2 = document.getElementById("ddl년도");
+            var num2 = obj2.length;
+
+            var today = new Date();
+            var YY = today.getFullYear();
+
+            for (var ix = 0; ix < num2; ix++) { 
+                //if ("155" == obj2.options[ix].value) {
+                if (YY == obj2.options[ix].text.replace('년', '')) {
+                    obj2.options[ix].selected = true;
+                    break;
+                }
+            }
+
+            document.getElementById("txt키워드").value = "";
+
+            changeMonth("0");
+        }
+    </script>
+</head>
+
+<body style="zoom: 1;">
+    <form method="post" action="https://photo.deu.ac.kr/#" id="ctl00">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['ctl00'];
+if (!theForm) {
+    theForm = document.ctl00;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="202EA31B">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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">
+</div>  
+        <input type="hidden" name="hdnMonth" id="hdnMonth" value="0"> 
+        <input type="hidden" name="ID_KISERIAL_1" id="ID_KISERIAL_1"> 
+        <input type="hidden" name="ID_KISERIAL_2" id="ID_KISERIAL_2"> 
+        <input type="hidden" name="ID_KISERIAL_3" id="ID_KISERIAL_3"> 
+        <input type="hidden" name="ID_KISERIAL_4" id="ID_KISERIAL_4"> 
+        <input type="hidden" name="KEYWORD_YN" id="KEYWORD_YN" value="N"> 
+        <input type="hidden" name="AUTH_ADMIN" id="AUTH_ADMIN">
+        <input type="hidden" name="AUTH_DEU" id="AUTH_DEU">
+        <input type="hidden" name="AUTH_USER" id="AUTH_USER" value="user">
+<div id="wrapper">
+  <!--스킵네비게이션-->
+  <!--div id="accessibility">
+    <h2 class="skip">Skip Menu</h2>
+    <ul>
+      <li><a href="#content">본문 바로가기</a></li>
+      <li><a href="#topmenu">주메뉴 바로가기</a></li>
+    </ul>
+  </div-->
+  
+  <!--상단--> 
+  <div id="head">
+  	<div class="gnb">
+    	<div class="default_box">
+      	<span><a href="https://photo.deu.ac.kr/Main.aspx">HOME</a></span>
+        <span><a href="https://photo.deu.ac.kr/Notice.aspx">공지사항</a></span>
+        <span><a id="login" href="javascript:__doPostBack('login','')">로그인</a>
+        </span>
+
+      </div>
+    </div>
+    
+    <div class="default_box">
+    	<div class="logo">
+      	<a href="https://photo.deu.ac.kr/Main.aspx"><img src="./동의소식_갤러리_files/top_logo.png" alt="동의대학교 포토DB"></a> 
+      </div>
+    </div>
+  </div>
+  
+  <!--콘텐츠-->
+  <div id="content">
+  	<div class="default_box">
+    	<!--검색-->
+    	<div class="search">
+        <div class="search_box">
+          <dl>
+            <dt>연도설정</dt>
+            <dd class="half">
+                <select name="ddl년도" id="ddl년도" title="학년도" group="조회" description="학년도" reqctrl="true">
+	<option value="181">2040년</option>
+	<option value="180">2039년</option>
+	<option value="179">2038년</option>
+	<option value="178">2037년</option>
+	<option value="177">2036년</option>
+	<option value="176">2035년</option>
+	<option value="175">2034년</option>
+	<option value="174">2033년</option>
+	<option value="173">2032년</option>
+	<option value="172">2031년</option>
+	<option value="171">2030년</option>
+	<option value="170">2029년</option>
+	<option value="169">2028년</option>
+	<option value="168">2027년</option>
+	<option selected="selected" value="167">2026년</option>
+	<option value="166">2025년</option>
+	<option value="165">2024년</option>
+	<option value="164">2023년</option>
+	<option value="163">2022년</option>
+	<option value="162">2021년</option>
+	<option value="161">2020년</option>
+	<option value="160">2019년</option>
+	<option value="159">2018년</option>
+	<option value="158">2017년</option>
+	<option value="157">2016년</option>
+	<option value="156">2015년</option>
+	<option value="155">2014년</option>
+	<option value="154">2013년</option>
+	<option value="150">2012년</option>
+	<option value="134">2011년</option>
+	<option value="133">2010년</option>
+	<option value="132">2009년</option>
+	<option value="131">2008년</option>
+	<option value="145">2007년</option>
+	<option value="146">2006년</option>
+	<option value="128">2005년</option>
+	<option value="127">2004년</option>
+	<option value="126">2003년</option>
+	<option value="125">2002년</option>
+	<option value="124">2001년</option>
+	<option value="123">2000년</option>
+	<option value="122">1999년</option>
+	<option value="121">1998년</option>
+	<option value="120">1997년</option>
+	<option value="119">1996년</option>
+	<option value="118">1995년</option>
+	<option value="117">1994년</option>
+	<option value="116">1993년</option>
+	<option value="115">1992년</option>
+	<option value="114">1991년</option>
+	<option value="113">1990년</option>
+	<option value="112">1989년</option>
+	<option value="111">1988년</option>
+	<option value="110">1987년</option>
+	<option value="109">1986년</option>
+	<option value="108">1985년</option>
+	<option value="107">1984년</option>
+	<option value="106">1983년</option>
+	<option value="105">1982년</option>
+	<option value="104">1981년</option>
+	<option value="103">1980년</option>
+	<option value="102">1979년</option>
+	<option value="101">1978년</option>
+	<option value="100">1977년</option>
+	<option value="144">1977년 이전</option>
+	<option value="143">기타,연도미상</option>
+	<option value="1">전체</option>
+
+</select> 
+                <input type="hidden" name="hdn년도" id="hdn년도">
+            </dd>
+            <dt>보기설정</dt>
+            <dd class="half">
+                <select name="SearchNum" id="SearchNum" title="보기설정" group="조회" description="보기설정" reqctrl="true">
+	<option selected="selected" value="8">8개씩 보기</option>
+	<option value="20">20개씩 보기</option>
+	<option value="40">40개씩 보기</option>
+
+</select> 
+            </dd>
+            
+            <dt>월선택</dt>
+            <dd>
+            	<ul class="month">
+              	<li id="Month0" class="on"><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('0')">전체</a></li>
+                <li id="Month1" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('1')">1월</a></li>
+                <li id="Month2" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('2')">2월</a></li>
+                <li id="Month3" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('3')">3월</a></li>
+                <li id="Month4" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('4')">4월</a></li>
+                <li id="Month5" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('5')">5월</a></li>
+                <li id="Month6" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('6')">6월</a></li>
+                <li id="Month7" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('7')">7월</a></li>
+                <li id="Month8" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('8')">8월</a></li>
+                <li id="Month9" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('9')">9월</a></li>
+                <li id="Month10" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('10')">10월</a></li>
+                <li id="Month11" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('11')">11월</a></li>
+                <li id="Month12" class=""><a href="https://photo.deu.ac.kr/#" onclick="changeMonth('12')">12월</a></li>
+              </ul>
+            </dd>
+            <dt>키워드</dt>
+            <dd>
+                <select name="ddl키워드_제목" id="ddl키워드_제목" title="보기설정" group="조회" description="보기설정" reqctrl="true">
+	<option selected="selected" value="N">제목</option>
+	<option value="Y">키워드</option>
+
+</select> &nbsp;
+                <label class="skip" for="">검색어입력</label>
+                <input name="txt키워드" type="text" maxlength="100" id="txt키워드" class="inputbox" style="width:70%;">
+            	
+            </dd>
+          </dl>
+          <div class="clear_div"></div>
+        </div>
+        
+         <div class="btbox">
+          	<span class="bt_white"><a href="https://photo.deu.ac.kr/#" onclick="SearchReset();">검색초기화</a></span>
+            <span class="bt_blue ml_5"><a href="javascript:__doPostBack('ctl01','')">선택조건으로 검색</a></span>
+          </div>
+      </div>
+      
+      <!--사진리스트-->
+      
+            <div class="photo_list">
+      	        <ul class="list">
+        
+            <input type="hidden" name="rptList$ctl01$hdnAuth" id="rptList_hdnAuth_0" value="user">
+            <li class="first">
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24152&amp;READ_AUTH=user&amp;SAJINNUM=5"> 
+                        <img src="./동의소식_갤러리_files/20260818_한수환 총장님 환송식-10.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24152&amp;READ_AUTH=user&amp;SAJINNUM=5">
+                        20260818_한수환 총장님.. 
+                    </a> <br>
+                    <font class="t_blue">[5장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl02$hdnAuth" id="rptList_hdnAuth_1" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24151&amp;READ_AUTH=user&amp;SAJINNUM=5"> 
+                        <img src="./동의소식_갤러리_files/20260818_제12, 13대 한수환 총장, 제14대 전경란 총장 이취임식-22.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24151&amp;READ_AUTH=user&amp;SAJINNUM=5">
+                        20260818_제12, 13.. 
+                    </a> <br>
+                    <font class="t_blue">[5장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl03$hdnAuth" id="rptList_hdnAuth_2" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24150&amp;READ_AUTH=user&amp;SAJINNUM=3"> 
+                        <img src="./동의소식_갤러리_files/20260818_2026-2학기 전체교수회의-19.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24150&amp;READ_AUTH=user&amp;SAJINNUM=3">
+                        20260818_2026-2학.. 
+                    </a> <br>
+                    <font class="t_blue">[3장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl04$hdnAuth" id="rptList_hdnAuth_3" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24149&amp;READ_AUTH=user&amp;SAJINNUM=6"> 
+                        <img src="./동의소식_갤러리_files/20260724_제9회 전국동시지방선거 당선동문 축하연-68.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24149&amp;READ_AUTH=user&amp;SAJINNUM=6">
+                        20260724_제9회 전국동.. 
+                    </a> <br>
+                    <font class="t_blue">[6장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl05$hdnAuth" id="rptList_hdnAuth_4" value="user">
+            <li class="first">
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24148&amp;READ_AUTH=user&amp;SAJINNUM=2"> 
+                        <img src="./동의소식_갤러리_files/20260721_우리끼리 사단법인 강태경 회장 발전기금 기탁식.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24148&amp;READ_AUTH=user&amp;SAJINNUM=2">
+                        20260721_우리끼리 사단.. 
+                    </a> <br>
+                    <font class="t_blue">[2장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl06$hdnAuth" id="rptList_hdnAuth_5" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24147&amp;READ_AUTH=user&amp;SAJINNUM=4"> 
+                        <img src="./동의소식_갤러리_files/20260714_기계설비 전문인력 양성 활성화 지원금 전달식 (11).jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24147&amp;READ_AUTH=user&amp;SAJINNUM=4">
+                        20260714_기계설비 전문.. 
+                    </a> <br>
+                    <font class="t_blue">[4장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl07$hdnAuth" id="rptList_hdnAuth_6" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24146&amp;READ_AUTH=user&amp;SAJINNUM=4"> 
+                        <img src="./동의소식_갤러리_files/20260702_2026부산경남권 6개 대학 학생 프로그램_대학혁신 (14).jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24146&amp;READ_AUTH=user&amp;SAJINNUM=4">
+                        20260702_2026부산경.. 
+                    </a> <br>
+                    <font class="t_blue">[4장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+            <input type="hidden" name="rptList$ctl08$hdnAuth" id="rptList_hdnAuth_7" value="user">
+            <li>
+          	    <div class="img">
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24145&amp;READ_AUTH=user&amp;SAJINNUM=3"> 
+                        <img src="./동의소식_갤러리_files/20260701_2027학년도 동의대 입학사정관 위촉식 및 집체교육-12.jpg" width="223px;" height="155px;" alt="">
+                    </a>
+          	    </div>
+                <p>
+                  <strong>
+                    <a href="https://photo.deu.ac.kr/View.aspx?IMAGE_GROUP=24145&amp;READ_AUTH=user&amp;SAJINNUM=3">
+                        20260701_2027학년도.. 
+                    </a> <br>
+                    <font class="t_blue">[3장]</font> 
+                  </strong> 
+                  2026-09-28
+                </p>
+            </li>
+        
+                </ul>
+            <div class="clear_div"></div>
+            </div>
+        
+      
+      <!--페이징-->
+     <ul class="pasing"><li class="on"><a href="https://photo.deu.ac.kr/#">1</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=2">2</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=3">3</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=4">4</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=5">5</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=6">6</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=7">7</a></li> <li><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=8">8</a></li>  <li class="bt last"><a href="https://photo.deu.ac.kr/Main.aspx?row_num=8&amp;year=167&amp;search_word=&amp;month=0&amp;KEYWORD_YN=N&amp;AUTH_ADMIN=&amp;AUTH_DEU=&amp;AUTH_USER=user&amp;PageNo=8"><span class="skip">마지막</span>&nbsp;</a></li></ul> 
+    
+    
+    
+
+
+      <div class="t_right mt_15">
+        <span class="bt_blue ml_5"></span> 
+      </div> 
+    </div>
+
+  </div>
+
+  <!--하단-->
+  <div id="foot">
+  	<div class="default_box">
+      <p>
+        <strong>Copyright 2015 Dong-eui University. All Rights Reserved. 
+       </strong></p><strong> 
+    </strong></div><strong>
+  </strong></div><strong>
+</strong></div><strong>
+        
+<script type="text/javascript">changeMonth('0');</script>
+
+
+
+
+
+
+
+
+
+
+
+
+     </strong></form></body></html>
