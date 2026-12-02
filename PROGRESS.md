@@ -36,7 +36,7 @@
 - 팀이 SDD 규격을 확정하면 `/api/search`·`campus_demo.demo_answer` 경로와 README 3절을 지울지 정한다.
 - 자료 갱신(루트에서): `git pull` → `python3 src/api/build_campus_data.py` → `(cd src/web && npm run build)` → 서버 재시작(`docs/prototype_README.md` 4절).
 - 실행: `python3 src/api/serve.py` 후 `http://127.0.0.1:48732/`. 검증: `src/web`에서 `npm test`·`npm run lint`, `src/api`에서 `python3 -B -m unittest`·`ruff check .`.
-- (2026-12-02) 팀 레포 `feat/campus-search-prototype` 브랜치에 로컬 커밋만 했다. push·PR은 사용자 확인 후 한다. main에 직접 push하지 않는다.
+- (2026-12-02) 팀 레포 `feat/campus-search-prototype` 브랜치를 `origin`에 push했다. 팀 README 구성표에 프로토타입 안내 한 줄을 넣었다. PR은 아직 열지 않았다. main에 직접 push하지 않는다.
 - 팀 에이전트가 `ai_agent/src/deu_agent`로 `main`에 들어왔다. 연결 시 `src/api/`로 복사할지, `ai_agent`를 설치해 import할지 정해야 한다(README 2절).
 
 ## 미결 결정사항
