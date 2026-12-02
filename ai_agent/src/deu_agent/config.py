@@ -43,6 +43,10 @@ class Settings(BaseSettings):
     min_vector_score: float = 0.30
     min_bm25_score: float = 4.0
 
+    # 검색 선실행 (D-02 개정): 모델 호출 전에 질문으로 미리 검색해 첫 호출에서 바로 답하게 함
+    prefetch_search: bool = True
+    prefetch_timeout_s: float = 8.0
+
     # 대화·호출 제한
     max_history_turns: int = 6
     max_history_chars: int = 4000

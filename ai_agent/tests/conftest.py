@@ -185,7 +185,8 @@ def index_dir(tmp_path: Path) -> Path:
 @pytest.fixture
 def make_agent(index_dir: Path):
     def _make(script: list[Any], **overrides: Any) -> tuple[DeuAgent, ScriptedChatModel]:
-        params: dict[str, Any] = {"min_bm25_score": 0.1, "llm_timeout_s": 5.0, **overrides}
+        # 기존 테스트는 도구 호출 순서를 직접 검증하므로 검색 선실행은 기본으로 끔 (전용 테스트에서 켬)
+        params: dict[str, Any] = {"min_bm25_score": 0.1, "llm_timeout_s": 5.0, "prefetch_search": False, **overrides}
         settings = Settings(_env_file=None, index_dir=index_dir, **params)
         model = ScriptedChatModel(script=list(script))
         agent = DeuAgent.from_settings(settings, chat_model=model, embeddings=EMBED, clock=lambda: FIXED_NOW)

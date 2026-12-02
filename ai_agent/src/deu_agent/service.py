@@ -26,7 +26,9 @@ from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage, Huma
 
 from deu_agent.agent.context import AgentContext
 from deu_agent.agent.graph import build_agent_graph, build_chat_model
-from deu_agent.agent.tools import TOOL_STATUS_LABELS, build_tools
+from deu_agent.agent.middleware import PREFETCH_CALL_PREFIX
+from deu_agent.agent.tools import TOOL_STATUS_LABELS, build_tools, format_search_result
+from deu_agent.privacy import mask_text
 from deu_agent.config import DEFAULT_INDEX_DIR, MOCK_INDEX_DIR, Settings, get_settings
 from deu_agent.retrieval.hybrid import HybridRetriever
 from deu_agent.retrieval.index import IndexBundle, load_index
@@ -64,6 +66,10 @@ EMPTY_ANSWER = (
 )
 CITATION_RE = re.compile(r"\s*\[\d+(?:\s*[,，]\s*\d+)*\]")
 PAST_ANSWER_CHARS = 600
+# 미리 검색에서는 학사일정 월별 요약을 뺌: 날짜 질문은 get_academic_schedule을 거치게 하려고
+PREFETCH_EXCLUDE = frozenset({"calendar_summary"})
+# 이보다 짧은 질문은 지시어 후속 질문("그럼 창원은?")일 수 있어 직전 질문을 붙여 미리 검색
+SHORT_FOLLOWUP_CHARS = 20
 
 
 class AgentError(Exception):
@@ -130,11 +136,13 @@ class DeuAgent:
         settings: Settings,
         bundle: IndexBundle,
         graph: Any,
+        retriever: HybridRetriever | None = None,
         clock: Callable[[], datetime] | None = None,
     ) -> None:
         self.settings = settings
         self.bundle = bundle
         self.graph = graph
+        self.retriever = retriever
         tz = ZoneInfo(settings.timezone)
         self._clock = clock or (lambda: datetime.now(tz))
 
@@ -191,7 +199,7 @@ class DeuAgent:
             "deu_agent ready: index=%s chunks=%d schedule=%d notices=%d model=%s",
             bundle.version, len(bundle.docs), len(bundle.schedule), len(bundle.notices), settings.chat_model,
         )
-        return cls(settings=settings, bundle=bundle, graph=graph, clock=clock)
+        return cls(settings=settings, bundle=bundle, graph=graph, retriever=retriever, clock=clock)
 
     # ── 공개 API ────────────────────────────────────────────
 
@@ -282,6 +290,37 @@ class DeuAgent:
             msgs.pop(0)
         return msgs
 
+    def _prefetch_query(self, text: str, history_msgs: list[BaseMessage]) -> str:
+        """짧은 후속 질문("그럼 창원은?")은 직전 질문을 붙여 검색. 긴 질문은 그대로."""
+        if len(text) <= SHORT_FOLLOWUP_CHARS:
+            prev = next((str(m.content) for m in reversed(history_msgs) if isinstance(m, HumanMessage)), "")
+            if prev:
+                return f"{prev} {text}"
+        return text
+
+    async def _prefetch(self, text: str, history_msgs: list[BaseMessage], ctx: AgentContext) -> list[BaseMessage]:
+        """미리 검색. 실패·지연·근거 없음이면 빈 목록(모델이 평소대로 도구를 고름)."""
+        assert self.retriever is not None
+        query = self._prefetch_query(text, history_msgs)
+        try:
+            async with asyncio.timeout(self.settings.prefetch_timeout_s):
+                result = await self.retriever.search(query, exclude_doc_types=PREFETCH_EXCLUDE)
+        except TimeoutError:
+            log.warning("prefetch search timed out (request %s)", ctx.request_id)
+            return []
+        except Exception:  # noqa: BLE001
+            log.warning("prefetch search failed (request %s)", ctx.request_id, exc_info=True)
+            return []
+        if result.no_result or not result.hits:
+            return []
+        ctx.tool_calls.append({"name": "search_campus_info", "args": {"query": mask_text(query), "prefetch": True}})
+        call_id = f"{PREFETCH_CALL_PREFIX}1"
+        content = format_search_result(ctx, query, result, prefix="미리 검색 결과")
+        return [
+            AIMessage(content="", tool_calls=[{"name": "search_campus_info", "args": {"query": query}, "id": call_id}]),
+            ToolMessage(content=content, tool_call_id=call_id, name="search_campus_info"),
+        ]
+
     async def _run(self, message: str, history: Sequence[Any], run: _Run) -> AsyncIterator[AgentEvent]:
         yield MetaEvent(request_id=run.request_id, session_id=run.session_id)
         try:
@@ -294,12 +333,22 @@ class DeuAgent:
 
         ctx = AgentContext(request_id=run.request_id, now=self._clock(), snapshot_date=self.bundle.snapshot_date)
         run.ctx = ctx
-        inputs = {"messages": [*self._history_messages(history), HumanMessage(text)]}
-        stream = self.graph.astream(inputs, context=ctx, stream_mode="messages").__aiter__()
+        history_msgs = self._history_messages(history)
+        stream: Any = None
         announced: set[str] = set()
         generating_announced = False
         logged = False
         try:
+            # 검색 선실행: 결과를 "모델이 검색 도구를 이미 한 번 부른 것"처럼 넣어 첫 호출에서 바로 답하게 함
+            prefetch_msgs: list[BaseMessage] = []
+            if self.settings.prefetch_search and self.retriever is not None:
+                yield StatusEvent(stage="searching", label=TOOL_STATUS_LABELS["search_campus_info"])
+                prefetch_msgs = await self._prefetch(text, history_msgs, ctx)
+                if prefetch_msgs:
+                    generating_announced = True
+                    yield StatusEvent(stage="generating", label="답변 작성 중")
+            inputs = {"messages": [*history_msgs, HumanMessage(text), *prefetch_msgs]}
+            stream = self.graph.astream(inputs, context=ctx, stream_mode="messages").__aiter__()
             while True:
                 remaining = self.settings.request_timeout_s - (time.perf_counter() - run.started)
                 if remaining <= 0:
@@ -371,10 +420,11 @@ class DeuAgent:
             logged = True
             yield run.error
         finally:
-            try:
-                await stream.aclose()  # type: ignore[attr-defined]
-            except BaseException:  # noqa: BLE001 - 이미 끝났거나 취소된 스트림
-                pass
+            if stream is not None:
+                try:
+                    await stream.aclose()
+                except BaseException:  # noqa: BLE001 - 이미 끝났거나 취소된 스트림
+                    pass
             if not logged:
                 run.latency_ms = run.elapsed_ms()
                 self._log(run)

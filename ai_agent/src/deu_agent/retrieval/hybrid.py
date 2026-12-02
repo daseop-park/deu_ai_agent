@@ -71,9 +71,24 @@ class HybridRetriever:
         self.min_vector_score = min_vector_score
         self.min_bm25_score = min_bm25_score
 
-    async def search(self, query: str, *, category: str | None = None, k: int | None = None) -> SearchResult:
+    async def search(
+        self,
+        query: str,
+        *,
+        category: str | None = None,
+        k: int | None = None,
+        exclude_doc_types: frozenset[str] | set[str] | None = None,
+    ) -> SearchResult:
         k = k or self.top_k
         pred = category_predicate(category)
+        if exclude_doc_types:
+            base = pred
+
+            def pred(doc: Document) -> bool:  # type: ignore[no-redef]
+                if doc.metadata.get("doc_type") in exclude_doc_types:
+                    return False
+                return base(doc) if base else True
+
         result = SearchResult()
 
         # 1) 벡터 검색. 임베딩 API가 실패하면 BM25만으로 계속 (장애 시 품질 저하 대신 중단 방지)

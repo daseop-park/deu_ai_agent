@@ -50,21 +50,27 @@ def _split_long_line(line: str, size: int) -> list[str]:
     return pieces
 
 
+TABLE_TITLE_MAX = 40  # 표 바로 위 줄이 이보다 짧으면 표 제목(예: "효민축구장")으로 봄
+
+
 def split_into_chunks(text: str, size: int = 700, overlap: int = 100) -> list[str]:
-    # (줄, 이 줄이 속한 표의 머리 행) 목록
+    # (줄, 이 줄이 속한 표의 문맥) 목록. 표 문맥 = "표 제목\n머리 행" 또는 "머리 행"
     units: list[tuple[str, str | None]] = []
     header: str | None = None
     prev_table = False
+    prev_line: str | None = None
     for line in normalize_lines(text):
         if is_table_row(line):
             if not prev_table:
-                header = line
+                title = prev_line if prev_line and len(prev_line) <= TABLE_TITLE_MAX else None
+                header = f"{title}\n{line}" if title else line
             units.append((line, header))
             prev_table = True
         else:
             header = None
             prev_table = False
             units.extend((piece, None) for piece in _split_long_line(line, size))
+        prev_line = line
 
     chunks: list[str] = []
     cur: list[tuple[str, str | None]] = []
@@ -86,10 +92,12 @@ def split_into_chunks(text: str, size: int = 700, overlap: int = 100) -> list[st
                     break
                 carry.insert(0, u)
                 carry_len += len(u[0]) + 1
-            # 표 중간에서 끊겼으면 머리 행을 맨 앞에
-            if tbl_header and tbl_header != line and not any(c[0] == tbl_header for c in carry):
-                carry.insert(0, (tbl_header, tbl_header))
-                carry_len += len(tbl_header) + 1
+            # 표 중간에서 끊겼으면 표 제목과 머리 행을 맨 앞에 (평가 v1 facility-01: 제목이 빠져 어느 시설 규정인지 몰랐음)
+            if tbl_header and tbl_header.split("\n")[-1] != line:
+                context = [ln for ln in tbl_header.split("\n") if not any(c[0] == ln for c in carry)]
+                for ln in reversed(context):
+                    carry.insert(0, (ln, tbl_header))
+                    carry_len += len(ln) + 1
             cur = carry
             cur_len = carry_len
         cur.append(unit)
