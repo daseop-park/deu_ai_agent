@@ -15,6 +15,7 @@
 | `카테고리.md` | 정보 분류 체계 |
 | `동의대 홈페이지 데이터 수집 가이드 (방법 1 수동 저장 + 파싱).md` | 수집 절차 가이드 |
 | `ai_agent/docs/sdd_v1.md` | 에이전트 소프트웨어 설계서 (SDD v1) |
+| `src/web/`, `src/api/` | 캠퍼스 AI 검색 프로토타입 (React 화면 + FastAPI 서버). 실행 방법은 [docs/prototype_README.md](docs/prototype_README.md) |
 
 ## 사용법
 
