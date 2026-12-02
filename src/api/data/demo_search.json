@@ -1,0 +1,46 @@
+{
+  "mealPattern": "학식|학생식당|식단|점심메뉴|점심뭐|뭐먹|밥메뉴",
+  "otherIntentPattern": "입학식|개학식|학식비|장학|지원금|식권|가격|운영시간|위치|내일|어제|다음주|지난주|요일|\\d+월|\\d+일|아침|저녁|조식|석식|알레르기|칼로리|수덕전|행복기숙사",
+  "suggestions": [
+    { "label": "오늘 학식 메뉴 알려줘", "question": "오늘 학식 뭐야?" },
+    { "label": "기말시험 언제야?" },
+    { "label": "울산 통학버스 몇 시에 출발해?" },
+    { "label": "장학금 공지 보여줘" },
+    { "label": "휴학 신청 방법 알려줘" }
+  ],
+  "frequentQuestions": [
+    "오늘 학식 메뉴가 뭐야?",
+    "이번 주 학사일정 알려줘",
+    "수덕전 식당 몇 시까지 해?",
+    "도서관 몇 시까지 해?",
+    "동아리 종류가 뭐가 있어?"
+  ],
+  "officialMenu": "https://dorm.deu.ac.kr/60/6050.do",
+  "savedMeal": {
+    "date": "2026-11-25",
+    "menu": "들깨무채국 · 토마토스파게티 · 치킨까스&어니언s · 숙주나물 · 김치 · 도시락김",
+    "source": "https://dorm.deu.ac.kr/food/getWMLastNext.do?sch_date=2026-11-23&locgbn=DE&fo_gbn=hyomin"
+  },
+  "guides": [
+    {
+      "pattern": "수강신청|수강정정",
+      "name": "학사일정",
+      "url": "https://www.deu.ac.kr/www/scheduleList.do"
+    },
+    {
+      "pattern": "도서관",
+      "name": "중앙도서관",
+      "url": "https://lib.deu.ac.kr/"
+    },
+    {
+      "pattern": "휴학",
+      "name": "휴학 안내",
+      "url": "https://www.deu.ac.kr/www/leave-of-absence.do"
+    },
+    {
+      "pattern": "장학",
+      "name": "장학 공지사항",
+      "url": "https://www.deu.ac.kr/www/deu-scholarship.do"
+    }
+  ]
+}
