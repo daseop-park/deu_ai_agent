@@ -17,7 +17,7 @@
 | `ai_agent/docs/sdd_v1.md` | 에이전트 소프트웨어 설계서 (SDD v1) |
 | `src/web/`, `src/api/` | 캠퍼스 AI 검색 프로토타입 (React 화면 + FastAPI 서버). 실행 방법은 [docs/prototype_README.md](docs/prototype_README.md) |
 
-웹과 API를 별도 서비스로 올리는 준비 명령은 저장소 루트에서 `python3 scripts/prepare_release.py`입니다. [배포본 구성과 실행 방법](docs/prototype_README.md#2-웹과-api를-두-서비스로-배포하기)
+Railway는 `/src/web`의 Next.js 웹과 `/src/api`의 FastAPI를 각각 실행합니다. [실행 및 Railway 배포 방법](docs/prototype_README.md#2-railway-배포)
 
 ## 사용법
 

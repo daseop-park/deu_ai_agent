@@ -1,13 +1,15 @@
-import demo from '../../api/data/demo_search.json' with { type: 'json' };
-
 const campusClock = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
-const lunchQuestion = new RegExp(demo.mealPattern);
-const otherIntent = new RegExp(demo.otherIntentPattern);
 
-/** The answer shown when the page runs without the server (opened as a file, or offline). */
-export function offlineAnswer(question, now = new Date()) {
+/** Use the snapshot delivered with the page when the browser goes offline. */
+export function offlineAnswer(question, demo, now = new Date()) {
+  if (!demo) {
+    return {
+      context: '검색 안내', title: '학교 자료에 연결할 수 없어요.',
+      detail: '연결이 복구된 뒤 다시 시도해 주세요.', label: '', url: '',
+    };
+  }
   const text = question.normalize('NFKC').replace(/\s+/g, '');
-  if (lunchQuestion.test(text) && !otherIntent.test(text)) {
+  if (new RegExp(demo.mealPattern).test(text) && !new RegExp(demo.otherIntentPattern).test(text)) {
     const meal = demo.savedMeal;
     const current = meal.date === campusClock.format(now);
     return {

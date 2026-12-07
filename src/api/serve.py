@@ -1,15 +1,14 @@
-"""Start the combined local web and API demo with python3 src/api/serve.py."""
+"""Start the campus API with python3 src/api/serve.py."""
 
-from pathlib import Path
+import os
 
 import uvicorn
 
 from campus_api import create_app
 from campus_demo import demo_answer as answer
 
-WEB = Path(__file__).resolve().parents[1] / "web"
 # Keep the existing answer(question) integration point for /api/search.
-app = create_app(web_root=WEB, answer_provider=lambda question: answer(question))
+app = create_app(allow_demo=True, answer_provider=lambda question: answer(question))
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=48732)
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("PORT", "8000")))

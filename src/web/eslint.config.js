@@ -2,13 +2,15 @@ import js from '@eslint/js';
 import react from 'eslint-plugin-react';
 
 export default [
-  { ignores: ['assets/**', 'node_modules/**'] },
+  { ignores: ['.next/**', 'public/**', 'node_modules/**'] },
   {
     files: ['**/*.{js,jsx}'],
     ...js.configs.recommended,
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },
       globals: {
+        process: 'readonly',
+        Headers: 'readonly',
         document: 'readonly',
         location: 'readonly',
         fetch: 'readonly',

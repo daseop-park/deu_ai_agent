@@ -11,6 +11,8 @@ import {
   splitCitations,
 } from '../src/chat.js';
 
+import { demo } from './fixtures.js';
+
 const now = new Date('2026-11-25T15:05:00Z');
 const source = { ref: 1, title: '대학생활 > 학사정보 > 학사일정', url: 'https://www.deu.ac.kr/www/scheduleList.do', as_of: '2026-12-02' };
 
@@ -53,6 +55,7 @@ async function run(question, options) {
     signal: new AbortController().signal,
     dispatch,
     offline: false,
+    demo,
     now,
     ...options,
   });
@@ -75,7 +78,7 @@ test('a streamed answer collects tokens, safe sources and the server session', a
   const state = await run('기말시험 언제야?', {
     request: streamOf(fullStream.match(/[\s\S]{1,7}/g), { seen: (path, options) => (request = { path, options }) }),
   });
-  assert.equal(request.path, './api/chat/stream');
+  assert.equal(request.path, '/api/chat/stream');
   assert.deepEqual(JSON.parse(request.options.body), { session_id: 'client-session', message: '기말시험 언제야?' });
   const [user, answer] = state.messages;
   assert.equal(user.text, '기말시험 언제야?');

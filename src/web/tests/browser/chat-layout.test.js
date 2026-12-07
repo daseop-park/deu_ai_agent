@@ -1,41 +1,92 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
-import { createServer } from 'vite';
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
+import { demo } from '../fixtures.js';
 
-let browser, server, stream;
+let browser, api, next, origin, stream;
 before(async () => {
-  server = await createServer({
-    logLevel: 'error',
-    server: { port: 0 },
-    plugins: [{
-      name: 'chat-test-stream',
-      configureServer(app) {
-        app.middlewares.use('/api/chat/stream', (_request, response) => {
-          stream = response;
-          response.writeHead(200, { 'Content-Type': 'text/event-stream' });
-          response.write('event: status\ndata: {"label":"테스트 자료 확인 중"}\n\n');
-        });
-      },
-    }],
+  api = createServer(async (req, res) => {
+    if (req.url === '/api/web-data') {
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ demo, campus: {
+        meta: { collected_on: '2026-12-02' }, notices: [], schedule: { url: '/', events: [] },
+      } }));
+    } else if (req.url === '/api/chat/stream' && req.method === 'POST') {
+      stream = res;
+      res.writeHead(200, { 'Content-Type': 'text/event-stream' });
+      res.write('event: status\ndata: {"label":"테스트 자료 확인 중"}\n\n');
+    } else if (req.url.startsWith('/api/echo/')) {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      res.writeHead(201, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ method: req.method, url: req.url, body }));
+    } else {
+      res.writeHead(404).end();
+    }
   });
-  await server.listen();
+  api.listen(0, '127.0.0.1');
+  await once(api, 'listening');
+  const probe = createServer();
+  probe.listen(0, '127.0.0.1');
+  await once(probe, 'listening');
+  const port = probe.address().port;
+  await new Promise((resolve) => probe.close(resolve));
+  origin = 'http://127.0.0.1:' + port;
+  next = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '-H', '127.0.0.1', '-p', String(port)], {
+    env: { ...process.env, API_INTERNAL_URL: 'http://127.0.0.1:' + api.address().port, NEXT_TELEMETRY_DISABLED: '1' },
+    stdio: 'inherit',
+  });
+  for (let tries = 0; tries < 100; tries++) {
+    if (next.exitCode !== null) throw Error('Next exited during startup');
+    if (await fetch(origin).then(r => r.ok).catch(() => false)) break;
+    await delay(100);
+  }
   browser = await chromium.launch();
 });
 after(async () => {
   await browser?.close();
-  await server?.close();
+  if (next && next.exitCode === null && next.signalCode === null) {
+    const closed = once(next, 'close');
+    next.kill('SIGTERM');
+    await closed;
+  }
+  api?.closeAllConnections();
+  if (api) await new Promise(resolve => api.close(resolve));
 });
 
 function send(event, data) {
   stream.write('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n');
 }
 
+test('the Next proxy preserves method, encoded path, query string, body and status', async () => {
+  const path = '/api/echo/a%2Fb?key=1&key=2';
+  const body = '{"question":"수강 신청"}';
+  const response = await fetch(origin + path, { method: 'PATCH', body });
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { method: 'PATCH', url: path, body });
+});
+
+test('an offline browser uses the demo snapshot received from the server', async (t) => {
+  const context = await browser.newContext();
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await page.goto(origin);
+  const search = page.getByRole('searchbox');
+  await search.fill('오늘 학식 뭐야?');
+  await context.setOffline(true);
+  await search.press('Enter');
+  await page.getByText(demo.savedMeal.menu, { exact: false }).waitFor();
+});
+
 for (const width of [320, 390, 1440]) {
   test(`chat keeps the question, sources and composer usable at ${width}px`, async (t) => {
     const page = await browser.newPage({ viewport: { width, height: width === 320 ? 680 : 844 } });
     t.after(() => page.close());
-    await page.goto(server.resolvedUrls.local[0]);
+    await page.goto(origin);
     const opener = page.getByRole('button', { name: '기말시험 언제야?' });
     await opener.click();
     await page.getByText('테스트 자료 확인 중').waitFor();
@@ -45,6 +96,7 @@ for (const width of [320, 390, 1440]) {
     const title = '동의대학교 학사일정';
     const url = 'https://www.deu.ac.kr/www/scheduleList.do';
     send('token', { text: '학사일정에서 확인했어요. [1]' });
+    await page.getByText('학사일정에서 확인했어요. [1]', { exact: true }).waitFor();
     send('sources', { items: [{ ref: 1, title, url, as_of: '2026-12-02' }] });
     send('done', {});
     stream.end();

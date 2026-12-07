@@ -1,7 +1,6 @@
-import demo from '../../api/data/demo_search.json' with { type: 'json' };
 import { Icon } from './Icons.jsx';
 
-export function SearchHero({ query, inputRef, onChange, onSearch }) {
+export function SearchHero({ suggestions, query, inputRef, onChange, onSearch }) {
   function submit(event) {
     event.preventDefault();
     const question = query.trim();
@@ -17,7 +16,7 @@ export function SearchHero({ query, inputRef, onChange, onSearch }) {
     <section className="hero" aria-labelledby="headline">
       <div className="hero-inner">
         <div className="motto" aria-hidden="true">
-          <img src="assets/motto.webp" alt="" />
+          <img src="/assets/motto.webp" alt="" />
         </div>
         <h1 id="headline">
           무엇이 <span>궁금하신가요?</span>
@@ -45,7 +44,7 @@ export function SearchHero({ query, inputRef, onChange, onSearch }) {
           </button>
         </form>
         <div className="suggestions" aria-label="추천 질문">
-          {demo.suggestions.map(({ label, question = label }) => (
+          {suggestions.map(({ label, question = label }) => (
             <button type="button" key={label} data-question={question} onClick={() => onSearch(question)}>
               {label}
             </button>
