@@ -156,6 +156,20 @@ test('without the chat server the saved demo answer is used', async () => {
   assert.match(network.messages[1].note, /^오프라인 · 시연용 식단/);
 });
 
+test('the deployed site reports an unavailable API instead of showing a saved answer', async () => {
+  for (const request of [
+    async (url) => {
+      assert.equal(url, '/api/chat/stream');
+      return new Response(null, { status: 404 });
+    },
+    async () => { throw new TypeError('network unavailable'); },
+  ]) {
+    const state = await run('기말시험 언제야?', { deployed: true, request });
+    assert.equal(state.messages[1].state, 'error');
+    assert.deepEqual(state.messages[1].sources, []);
+  }
+});
+
 test('events for a conversation that was reset are ignored', () => {
   let state = chatReducer(initialChat('old'), { type: 'ask', id: 'a', question: 'q' });
   state = chatReducer(state, { type: 'reset', sessionId: 'new', open: true });

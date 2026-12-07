@@ -171,6 +171,7 @@ export async function askCampus(
     dispatch,
     request = fetch,
     offline = location.protocol === 'file:',
+    deployed = import.meta.env?.MODE === 'release',
     now = new Date(),
     timeout = STREAM_TIMEOUT,
   },
@@ -181,13 +182,13 @@ export async function askCampus(
   }
   const combined = AbortSignal.any([signal, AbortSignal.timeout(timeout)]);
   try {
-    const response = await request('./api/chat/stream', {
+    const response = await request(deployed ? '/api/chat/stream' : './api/chat/stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
       body: JSON.stringify({ session_id: sessionId, message: question }),
       signal: combined,
     });
-    if (response.status === 404 || response.status === 405) {
+    if (!deployed && (response.status === 404 || response.status === 405)) {
       dispatch({ type: 'offline', id, answer: offlineAnswer(question, now) });
       return;
     }
@@ -208,9 +209,11 @@ export async function askCampus(
     if (combined.aborted) {
       const timedOut = combined.reason?.name === 'TimeoutError';
       dispatch(timedOut ? { type: 'fail', id, message: TIMEOUT_MESSAGE } : { type: 'cancel', id });
-    } else if (error instanceof TypeError) {
+    } else if (!deployed && error instanceof TypeError) {
       const saved = offlineAnswer(question, now);
       dispatch({ type: 'offline', id, answer: { ...saved, context: '오프라인 · ' + saved.context } });
+    } else if (deployed && error instanceof TypeError) {
+      dispatch({ type: 'fail', id, message: FALLBACK_MESSAGE });
     } else {
       dispatch({ type: 'fail', id, message: FALLBACK_MESSAGE });
     }

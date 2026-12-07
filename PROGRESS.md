@@ -2,6 +2,11 @@
 
 ## 완료된 것
 
+- (2026-12-07) `python3 scripts/prepare_release.py`가 독립적으로 업로드할 `src/web`과 `src/api`를 만든다. 에이전트 원본은 팀의 `ai_agent/`에 유지하고, 릴리스에는 wheel과 현재 버전의 인덱스 실파일만 포함한다. API는 SQLite 영속 경로를 입력받는다. 웹은 공유 JSON을 빌드 때 묶고 같은 도메인의 `/api/*`를 호출한다.
+- (2026-12-07) 저장소 밖의 새 가상환경에서 `deu-agent` 0.1.0과 `v20261207` 인덱스를 검증했다. 로컬 모의 모델·임베딩 서버와 Caddy를 통해 답변 종료 전 토큰 수신, 출처, API 재시작 뒤 이전 대화 전달, Chromium의 API 오류 표시를 확인했다. API 30개, 에이전트 46개, 웹 단위 19개, 브라우저 3개가 통과했다.
+
+- (2026-12-07) 첫 질문을 보내면 대화 화면으로 전환한다. 후속 질문 입력창은 하단에 고정하고 읽던 위치를 보존한다. 본문 인용은 바로 열 수 있고, 전체 출처는 답변별로 펼친다. 기존 홈 내 대화 패널은 검색창이 중복되고 모바일에서 입력창이 화면 밖으로 밀려 교체했다. PRD 4절에 반영했고, Chromium 320·390·1440px에서 검증했다.
+
 - 첫 시안에 맞춰 캠퍼스 검색창, 추천 질문, 여섯 분야 바로가기, 질문·캐릭터·공지 영역을 구현했다. 배경은 시안을 참조해 생성한 이미지다.
 - 로컬 서버는 학교 주간식단표의 공개 데이터에서 한국 날짜와 일치하는 점심 메뉴를 조회한다. 파일만 열거나 조회가 실패하면 2026-11-25에 확인한 식단을 사용하며, 해당 날짜를 벗어나면 시연용이라고 표시한다.
 - (2026-12-02) 팀 데이터 레포 `daseop-park/deu_ai_agent`를 `deu_ai_agent/` 하위 폴더에 clone했고, 바깥 레포 `.gitignore`에서 제외했다. 현재 레포에 병합하는 안은 기각했다. 다른 프로젝트이고 `.gitignore`·`README.md`·`requirements.txt`가 겹치기 때문이다. → 아래 '레포 통합'으로 대체됨.
@@ -28,19 +33,18 @@
 
 ## 진행 중인 것
 
-- 팀원이 SDD v1 기준으로 `deu_agent`(LangChain + OpenAI)를 만들고 있다(PR #1로 `ai_agent/`에 1차 반영). 현재 채팅 서버는 임시 에이전트 `campus_agent.build_router`를 쓴다.
+- 로컬 독립 배포본에서 실제 OpenAI 모델로 기말시험 질문에 대한 답변과 학사일정 출처를 확인했다. 공개 호스팅 배포는 대기 중이다.
 
 ## 다음 단계
 
-- 팀 에이전트 패키지를 `src/api/`에 넣고, `src/api/serve.py`의 `from campus_agent import build_router`를 `from deu_agent import build_router`로 바꾼 뒤 백엔드 `HistoryStore`를 넘긴다(README 2절). 프런트는 고치지 않는다.
+- 호스트가 정해지면 배포 안내 2절에 따라 웹 정적 루트와 API 프록시, API 시크릿·영속 디스크를 설정하고 운영 주소로 확인한다.
 - 팀이 SDD 규격을 확정하면 `/api/search`·`campus_demo.demo_answer` 경로와 README 3절을 지울지 정한다.
 - 자료 갱신(루트에서): `git pull` → `python3 src/api/build_campus_data.py` → `(cd src/web && npm run build)` → 서버 재시작(`docs/prototype_README.md` 4절).
 - 실행: `python3 src/api/serve.py` 후 `http://127.0.0.1:48732/`. 검증: `src/web`에서 `npm test`·`npm run lint`, `src/api`에서 `python3 -B -m unittest`·`ruff check .`.
 - (2026-12-02) 팀 레포 `feat/campus-search-prototype` 브랜치를 `origin`에 push했다. 팀 README 구성표에 프로토타입 안내 한 줄을 넣었다. PR은 아직 열지 않았다. main에 직접 push하지 않는다.
-- 팀 에이전트가 `ai_agent/src/deu_agent`로 `main`에 들어왔다. 연결 시 `src/api/`로 복사할지, `ai_agent`를 설치해 import할지 정해야 한다(README 2절).
 
 ## 미결 결정사항
 
-- 팀 에이전트의 모듈 경로·`HistoryStore` 구현, `session_id` 발급 방식(SDD Q1·Q3).
+- 웹·API 호스팅 서비스와 실제 도메인, 영속 디스크 마운트 위치.
 - 기존 `/api/search` 경로 삭제 시점(팀 확인 필요).
 - 임시 에이전트는 자료에 없는 주제(예: 성적 확인, 박물관 관람시간)에 비슷한 단어가 든 엉뚱한 문단을 낼 수 있다. 팀 에이전트로 교체하기 전 시연에서는 추천 질문 위주로 보여 주는 것이 안전하다.

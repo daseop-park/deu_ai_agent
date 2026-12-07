@@ -1,10 +1,18 @@
+import sys
 from unittest import TestCase
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from campus_api import create_app
 from campus_demo import lunch_for
 from serve import app
+
+
+class StandaloneTests(TestCase):
+    def test_missing_wheel_cannot_start_the_production_api_as_a_demo(self):
+        with patch.dict(sys.modules, {"deu_agent": None}), self.assertRaises(ModuleNotFoundError):
+            create_app()
 
 
 class LunchLookupTests(TestCase):
