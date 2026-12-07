@@ -1,6 +1,7 @@
 """Standalone FastAPI entry point: uvicorn campus_api:create_app --factory."""
 
 import inspect
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -9,11 +10,9 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, HttpUrl, StringConstraints
 
-from campus_demo import available_lunch, demo_answer
+from campus_demo import DEMO, available_lunch, demo_answer
 
 ROOT = Path(__file__).resolve().parent
 logger = logging.getLogger("serve")
@@ -29,12 +28,12 @@ class SearchAnswer(BaseModel):
     source_url: HttpUrl | None = None
 
 
-def create_app(*, web_root: Path | None = None, answer_provider=demo_answer) -> FastAPI:
-    """A supplied web root enables the combined local demo and its optional stand-in."""
+def create_app(*, allow_demo: bool = False, answer_provider=demo_answer) -> FastAPI:
+    """The source entry point supports the local demo; packaged deployments require the agent."""
     try:
         from deu_agent import DeuAgent, Settings, SqliteHistoryStore, build_router
     except ModuleNotFoundError as exc:
-        if web_root is None or exc.name != "deu_agent":
+        if not allow_demo or exc.name != "deu_agent":
             raise
         from campus_agent import build_router
 
@@ -43,7 +42,7 @@ def create_app(*, web_root: Path | None = None, answer_provider=demo_answer) -> 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if DeuAgent is not None:
-            if web_root is None:
+            if not allow_demo:
                 settings = Settings(
                     _env_file=None,
                     index_dir=Path(os.environ.get("DEU_INDEX_DIR", ROOT / "index")),
@@ -58,7 +57,7 @@ def create_app(*, web_root: Path | None = None, answer_provider=demo_answer) -> 
         router = build_router()
     else:
         history_db = os.environ.get("DEU_HISTORY_DB")
-        if not history_db and web_root is None:
+        if not history_db and not allow_demo:
             raise RuntimeError(
                 "Set DEU_HISTORY_DB to a SQLite file on persistent storage."
             )
@@ -67,6 +66,17 @@ def create_app(*, web_root: Path | None = None, answer_provider=demo_answer) -> 
         )
         router = build_router(history_store=history)
     app.include_router(router, prefix="/api/chat")
+
+    campus = json.loads((ROOT / "data/campus.json").read_text(encoding="utf-8"))
+    demo_fields = ("suggestions", "frequentQuestions", "guides", "mealPattern", "otherIntentPattern", "savedMeal")
+    web_data = {
+        "demo": {key: DEMO[key] for key in demo_fields},
+        "campus": {key: campus[key] for key in ("meta", "notices", "schedule")},
+    }
+
+    @app.get("/api/web-data")
+    def get_web_data():
+        return web_data
 
     @app.post(
         "/api/search", response_model=SearchAnswer, response_model_exclude_none=True
@@ -94,16 +104,4 @@ def create_app(*, web_root: Path | None = None, answer_provider=demo_answer) -> 
             raise HTTPException(503, "오늘의 식단을 확인할 수 없어요.")
         return meal
 
-    if web_root is not None:
-
-        @app.get("/", include_in_schema=False)
-        @app.get("/index.html", include_in_schema=False)
-        def index():
-            return FileResponse(web_root / "index.html")
-
-        @app.get("/styles.css", include_in_schema=False)
-        def stylesheet():
-            return FileResponse(web_root / "styles.css")
-
-        app.mount("/assets", StaticFiles(directory=web_root / "assets"), name="assets")
     return app

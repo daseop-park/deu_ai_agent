@@ -1,12 +1,14 @@
+'use client';
+
 import { useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
 import { Header, Categories, CampusBoard, UpcomingSchedule, Footer } from './CampusLayout.jsx';
 import { ChatPanel } from './ChatPanel.jsx';
 import { IconSymbols } from './Icons.jsx';
 import { SearchHero } from './SearchPanel.jsx';
 import { askCampus, chatReducer, initialChat, isActive, newSessionId } from './chat.js';
 
-function App() {
+export default function App({ data, today }) {
+  const demo = data?.demo;
   const [query, setQuery] = useState('');
   const [chat, dispatch] = useReducer(chatReducer, null, () => initialChat(newSessionId()));
   const inputRef = useRef(null);
@@ -36,7 +38,7 @@ function App() {
     const abort = new AbortController();
     controller.current = abort;
     dispatch({ type: 'ask', id, question });
-    askCampus(question, { id, sessionId: chat.sessionId, signal: abort.signal, dispatch }).finally(() => {
+    askCampus(question, { id, sessionId: chat.sessionId, demo, signal: abort.signal, dispatch }).finally(() => {
       if (controller.current === abort) controller.current = null;
     });
   }
@@ -74,11 +76,16 @@ function App() {
         </a>
         <Header />
         <main>
-          <SearchHero query={query} inputRef={inputRef} onChange={changeQuery} onSearch={search} />
+          <SearchHero suggestions={demo?.suggestions ?? []} query={query} inputRef={inputRef} onChange={changeQuery} onSearch={search} />
           <div className="content wrap">
+            {!data && <p role="status">학교 자료를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>}
             <Categories />
-            <CampusBoard onSearch={search} />
-            <UpcomingSchedule />
+            {data && (
+              <>
+                <CampusBoard onSearch={search} demo={demo} campus={data.campus} />
+                <UpcomingSchedule campus={data.campus} today={today} />
+              </>
+            )}
           </div>
         </main>
         <Footer />
@@ -89,5 +96,3 @@ function App() {
     </>
   );
 }
-
-createRoot(document.getElementById('root')).render(<App />);

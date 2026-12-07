@@ -147,7 +147,7 @@ export function ChatPanel({ chat, busy, onSend, onStop, onNewChat, onClose }) {
       <header className="chat-top">
         <div className="chat-bar">
           <h1 id="chat-title" ref={titleRef} tabIndex={-1}>
-            <img src="assets/deu-logo.png" alt="동의대학교" /> AI 검색
+            <img src="/assets/deu-logo.png" alt="동의대학교" /> AI 검색
           </h1>
           <div className="chat-actions">
             <button type="button" className="chat-new" onClick={startNew}>

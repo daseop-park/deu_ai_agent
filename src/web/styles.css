@@ -34,7 +34,7 @@ svg:not(.symbols) { width: 1.4em; height: 1.4em; fill: none; stroke: currentColo
 .account { display: flex; align-items: center; gap: 15px; margin-left: auto; }
 .bell { display: grid; place-items: center; min-height: 42px; width: 44px; }
 .login { border: 1px solid #c2d2e7; border-radius: 12px; padding: .62rem .95rem; display: flex; gap: 6px; align-items: center; font-size: .93rem; font-weight: 600; color: #164da5; white-space: nowrap; }
-.hero { position: relative; isolation: isolate; background: #dbeaf9 url("assets/campus.webp") center center / cover no-repeat; }
+.hero { position: relative; isolation: isolate; background: #dbeaf9 url("/assets/campus.webp") center center / cover no-repeat; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 48%, rgba(248,252,255,.88), rgba(244,249,254,.66) 30%, transparent 74%); }
 .hero-inner { position: relative; max-width: 1700px; margin: auto; padding: clamp(50px,5.25vw,83px) 4% clamp(25px,2.3vw,40px); text-align: center; }
 .motto { position: absolute; left: 4.2%; top: 31%; width: 16%; pointer-events: none; }

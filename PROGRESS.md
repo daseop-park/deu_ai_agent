@@ -2,6 +2,7 @@
 
 ## 완료된 것
 
+- (2026-12-07) Railway 웹을 Next.js App Router로 전환했다. 화면용 데이터는 FastAPI의 `GET /api/web-data`가 제공하고, Next는 요청 시점에 데이터를 읽는다. 웹 단독 복사본에서 설치와 빌드가 성공했고 빌드 중 API 호출은 0건이었다. API 31개·웹 단위 19개·브라우저 5개 테스트가 통과했다. 프로덕션 웹을 거쳐 `curl -N`으로 시연 에이전트 토큰 19개가 종료 이벤트 전에 도착하는 것을 확인했다. 이전 정적 웹 패키징과 Caddy는 제거했고 API 릴리스 준비 명령은 유지했다.
 - (2026-12-07) `python3 scripts/prepare_release.py`가 독립적으로 업로드할 `src/web`과 `src/api`를 만든다. 에이전트 원본은 팀의 `ai_agent/`에 유지하고, 릴리스에는 wheel과 현재 버전의 인덱스 실파일만 포함한다. API는 SQLite 영속 경로를 입력받는다. 웹은 공유 JSON을 빌드 때 묶고 같은 도메인의 `/api/*`를 호출한다.
 - (2026-12-07) 저장소 밖의 새 가상환경에서 `deu-agent` 0.1.0과 `v20261207` 인덱스를 검증했다. 로컬 모의 모델·임베딩 서버와 Caddy를 통해 답변 종료 전 토큰 수신, 출처, API 재시작 뒤 이전 대화 전달, Chromium의 API 오류 표시를 확인했다. API 30개, 에이전트 46개, 웹 단위 19개, 브라우저 3개가 통과했다.
 
@@ -33,18 +34,16 @@
 
 ## 진행 중인 것
 
-- 로컬 독립 배포본에서 실제 OpenAI 모델로 기말시험 질문에 대한 답변과 학사일정 출처를 확인했다. 공개 호스팅 배포는 대기 중이다.
+- Railway 배포 전 로컬 검증을 마쳤다. 공개 웹 도메인에서의 검증은 배포 후 진행한다.
 
 ## 다음 단계
 
-- 호스트가 정해지면 배포 안내 2절에 따라 웹 정적 루트와 API 프록시, API 시크릿·영속 디스크를 설정하고 운영 주소로 확인한다.
+- Railway에서 API를 먼저 배포한 뒤 웹의 `API_INTERNAL_URL`과 대상 포트 8080을 설정하고 배포한다. 공개 도메인의 홈·학식·채팅 스트림을 확인한다. 설정값은 `docs/prototype_README.md` 2절에 있다.
 - 팀이 SDD 규격을 확정하면 `/api/search`·`campus_demo.demo_answer` 경로와 README 3절을 지울지 정한다.
-- 자료 갱신(루트에서): `git pull` → `python3 src/api/build_campus_data.py` → `(cd src/web && npm run build)` → 서버 재시작(`docs/prototype_README.md` 4절).
-- 실행: `python3 src/api/serve.py` 후 `http://127.0.0.1:48732/`. 검증: `src/web`에서 `npm test`·`npm run lint`, `src/api`에서 `python3 -B -m unittest`·`ruff check .`.
-- (2026-12-02) 팀 레포 `feat/campus-search-prototype` 브랜치를 `origin`에 push했다. 팀 README 구성표에 프로토타입 안내 한 줄을 넣었다. PR은 아직 열지 않았다. main에 직접 push하지 않는다.
+- 자료 갱신 시 `python3 src/api/build_campus_data.py`를 실행하고 API를 재시작한다. 로컬에서는 `python3 src/api/serve.py`와 `src/web`의 `npm run dev`를 함께 실행한다.
 
 ## 미결 결정사항
 
-- 웹·API 호스팅 서비스와 실제 도메인, 영속 디스크 마운트 위치.
+- 운영 API의 대화 이력용 영속 디스크 마운트 위치.
 - 기존 `/api/search` 경로 삭제 시점(팀 확인 필요).
 - 임시 에이전트는 자료에 없는 주제(예: 성적 확인, 박물관 관람시간)에 비슷한 단어가 든 엉뚱한 문단을 낼 수 있다. 팀 에이전트로 교체하기 전 시연에서는 추천 질문 위주로 보여 주는 것이 안전하다.

@@ -160,7 +160,7 @@ export function chatReducer(state, action) {
 
 /**
  * Send one question to POST /api/chat/stream (SDD v1 8.3·8.4) and dispatch what happens.
- * Without the server (file page, static server, network down) the saved demo answer is used.
+ * An offline browser can still use the demo data it received with the page.
  */
 export async function askCampus(
   question,
@@ -170,26 +170,27 @@ export async function askCampus(
     signal,
     dispatch,
     request = fetch,
-    offline = location.protocol === 'file:',
-    deployed = import.meta.env?.MODE === 'release',
+    demo,
+    offline = globalThis.navigator?.onLine === false,
+    deployed = process.env.NODE_ENV === 'production',
     now = new Date(),
     timeout = STREAM_TIMEOUT,
   },
 ) {
   if (offline) {
-    dispatch({ type: 'offline', id, answer: offlineAnswer(question, now) });
+    dispatch({ type: 'offline', id, answer: offlineAnswer(question, demo, now) });
     return;
   }
   const combined = AbortSignal.any([signal, AbortSignal.timeout(timeout)]);
   try {
-    const response = await request(deployed ? '/api/chat/stream' : './api/chat/stream', {
+    const response = await request('/api/chat/stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
       body: JSON.stringify({ session_id: sessionId, message: question }),
       signal: combined,
     });
     if (!deployed && (response.status === 404 || response.status === 405)) {
-      dispatch({ type: 'offline', id, answer: offlineAnswer(question, now) });
+      dispatch({ type: 'offline', id, answer: offlineAnswer(question, demo, now) });
       return;
     }
     if (!response.ok || !response.body) {
@@ -210,7 +211,7 @@ export async function askCampus(
       const timedOut = combined.reason?.name === 'TimeoutError';
       dispatch(timedOut ? { type: 'fail', id, message: TIMEOUT_MESSAGE } : { type: 'cancel', id });
     } else if (!deployed && error instanceof TypeError) {
-      const saved = offlineAnswer(question, now);
+      const saved = offlineAnswer(question, demo, now);
       dispatch({ type: 'offline', id, answer: { ...saved, context: '오프라인 · ' + saved.context } });
     } else if (deployed && error instanceof TypeError) {
       dispatch({ type: 'fail', id, message: FALLBACK_MESSAGE });
