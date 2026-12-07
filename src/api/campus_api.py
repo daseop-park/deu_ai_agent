@@ -28,44 +28,31 @@ class SearchAnswer(BaseModel):
     source_url: HttpUrl | None = None
 
 
-def create_app(*, allow_demo: bool = False, answer_provider=demo_answer) -> FastAPI:
-    """The source entry point supports the local demo; packaged deployments require the agent."""
-    try:
-        from deu_agent import DeuAgent, Settings, SqliteHistoryStore, build_router
-    except ModuleNotFoundError as exc:
-        if not allow_demo or exc.name != "deu_agent":
-            raise
-        from campus_agent import build_router
-
-        DeuAgent = None
+def create_app(*, answer_provider=demo_answer) -> FastAPI:
+    """Mount the packaged agent. Invalid production settings must fail startup."""
+    from deu_agent import DeuAgent, Settings, SqliteHistoryStore, build_router
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        if DeuAgent is not None:
-            if not allow_demo:
-                settings = Settings(
-                    _env_file=None,
-                    index_dir=Path(os.environ.get("DEU_INDEX_DIR", ROOT / "index")),
-                )
-                app.state.deu_agent = DeuAgent.from_settings(settings)
-            else:
-                app.state.deu_agent = DeuAgent.from_settings()
+        settings = Settings(
+            _env_file=None,
+            index_dir=Path(os.environ.get("DEU_INDEX_DIR", ROOT / "index")),
+        )
+        if settings.mock_llm:
+            raise RuntimeError("DEU_MOCK_LLM cannot be enabled on the campus API.")
+        if not settings.openai_api_key or not settings.openai_api_key.get_secret_value().strip():
+            raise RuntimeError("Set OPENAI_API_KEY on the API service.")
+        app.state.deu_agent = DeuAgent.from_settings(settings)
         yield
 
     app = FastAPI(title="동의대학교 검색", lifespan=lifespan)
-    if DeuAgent is None:
-        router = build_router()
-    else:
-        history_db = os.environ.get("DEU_HISTORY_DB")
-        if not history_db and not allow_demo:
-            raise RuntimeError(
-                "Set DEU_HISTORY_DB to a SQLite file on persistent storage."
-            )
-        history = SqliteHistoryStore(
-            history_db or ROOT.parents[1] / "ai_agent" / "data" / "chat_history.sqlite3"
-        )
-        router = build_router(history_store=history)
-    app.include_router(router, prefix="/api/chat")
+    history_db = os.environ.get("DEU_HISTORY_DB")
+    if not history_db:
+        mount = os.environ.get("RAILWAY_VOLUME_MOUNT_PATH")
+        if not mount:
+            raise RuntimeError("Mount a Railway volume or set DEU_HISTORY_DB to a persistent SQLite path.")
+        history_db = Path(mount) / "chat.sqlite3"
+    app.include_router(build_router(history_store=SqliteHistoryStore(history_db)), prefix="/api/chat")
 
     campus = json.loads((ROOT / "data/campus.json").read_text(encoding="utf-8"))
     demo_fields = ("suggestions", "frequentQuestions", "guides", "mealPattern", "otherIntentPattern", "savedMeal")

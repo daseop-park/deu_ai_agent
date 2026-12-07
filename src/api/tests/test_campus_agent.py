@@ -7,7 +7,6 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import campus_agent
-import serve
 from campus_agent import InMemoryHistoryStore, answer, build_router, route
 from campus_demo import DEMO
 
@@ -162,10 +161,6 @@ class ChatApiTests(TestCase):
         self.assertNotIn("done", [name for name, _ in events])
         self.assertEqual(failed.status_code, 500)
         self.assertEqual(self.store.sessions["s4"][1].content, "")
-
-    def test_serve_mounts_the_chat_router(self):
-        with TestClient(serve.app) as client:
-            self.assertEqual(client.get("/api/chat/health").status_code, 200)
 
 
 class CancelTests(IsolatedAsyncioTestCase):

@@ -31,7 +31,7 @@ def build_api(dest: Path, index: Path) -> None:
     for name in INDEX_FILES:
         shutil.copyfile(index / name, dest / "index" / name)
 
-    for name in ("campus_api.py", "campus_demo.py"):
+    for name in ("campus_api.py", "campus_demo.py", "serve.py", "railpack.json", ".python-version"):
         shutil.copyfile(API / name, dest / name)
     (dest / "data").mkdir()
     for name in ("demo_search.json", "campus.json"):
@@ -52,15 +52,16 @@ def build_api(dest: Path, index: Path) -> None:
         check=True,
     )
     (wheel,) = vendor.glob("deu_agent-*.whl")
-    base = (API / "requirements.txt").read_text(encoding="utf-8").rstrip()
-    (dest / "requirements.txt").write_text(
-        f"{base}\n./vendor/{wheel.name}\n", encoding="utf-8"
-    )
+    requirements = API / "requirements.txt"
+    if f"./vendor/{wheel.name}" not in requirements.read_text(encoding="utf-8").splitlines():
+        raise ValueError(f"Update src/api/requirements.txt to install ./vendor/{wheel.name}")
+    shutil.copyfile(requirements, dest / requirements.name)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--index", type=Path, default=AGENT / "index/current")
+    local_index = AGENT / "index/current"
+    parser.add_argument("--index", type=Path, default=local_index if local_index.is_dir() else API / "index")
     parser.add_argument(
         "--output",
         type=Path,
