@@ -1,4 +1,4 @@
-import { useReducer, useRef, useState } from 'react';
+import { useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Header, Categories, CampusBoard, UpcomingSchedule, Footer } from './CampusLayout.jsx';
 import { ChatPanel } from './ChatPanel.jsx';
@@ -10,9 +10,19 @@ function App() {
   const [query, setQuery] = useState('');
   const [chat, dispatch] = useReducer(chatReducer, null, () => initialChat(newSessionId()));
   const inputRef = useRef(null);
+  const homePosition = useRef(null);
   const controller = useRef(null);
   const nextId = useRef(0);
   const busy = isActive(chat.messages.at(-1));
+
+  useLayoutEffect(() => {
+    if (!chat.open && homePosition.current) {
+      const { trigger, scrollY } = homePosition.current;
+      globalThis.scrollTo(0, scrollY);
+      trigger.focus({ preventScroll: true });
+      homePosition.current = null;
+    }
+  }, [chat.open]);
 
   function stop() {
     controller.current?.abort();
@@ -37,6 +47,10 @@ function App() {
   }
 
   function search(question) {
+    homePosition.current = {
+      trigger: document.activeElement === document.body ? inputRef.current : document.activeElement,
+      scrollY: globalThis.scrollY,
+    };
     changeQuery(question);
     ask(question);
   }
@@ -47,36 +61,31 @@ function App() {
   }
 
   function close() {
+    setQuery('');
     reset(false);
-    inputRef.current.focus();
   }
 
   return (
     <>
       <IconSymbols />
-      <a className="skip" href="#query">
-        검색창으로 이동
-      </a>
-      <Header />
-      <main>
-        <SearchHero query={query} inputRef={inputRef} onChange={changeQuery} onSearch={search} />
-        <div className="content wrap">
-          {chat.open && (
-            <ChatPanel
-              chat={chat}
-              busy={busy}
-              onSend={ask}
-              onStop={stop}
-              onNewChat={() => reset(true)}
-              onClose={close}
-            />
-          )}
-          <Categories />
-          <CampusBoard onSearch={search} />
-          <UpcomingSchedule />
-        </div>
-      </main>
-      <Footer />
+      <div hidden={chat.open}>
+        <a className="skip" href="#query">
+          검색창으로 이동
+        </a>
+        <Header />
+        <main>
+          <SearchHero query={query} inputRef={inputRef} onChange={changeQuery} onSearch={search} />
+          <div className="content wrap">
+            <Categories />
+            <CampusBoard onSearch={search} />
+            <UpcomingSchedule />
+          </div>
+        </main>
+        <Footer />
+      </div>
+      {chat.open && (
+        <ChatPanel chat={chat} busy={busy} onSend={ask} onStop={stop} onNewChat={() => reset(true)} onClose={close} />
+      )}
     </>
   );
 }

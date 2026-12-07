@@ -2,7 +2,7 @@
 
 검색창이나 추천 질문으로 물으면 화면 안의 대화 패널에 답변이 실시간으로 이어서 표시되고, 답변 속 `[1]` 번호와 아래 출처 목록으로 원문을 열 수 있습니다. 홈 화면의 공지사항과 다가오는 학사일정은 팀이 수집한 학교 홈페이지 자료(2026-12-02 수집본)로 채워집니다.
 
-화면과 서버는 팀 에이전트 설계서(`ai_agent/docs/sdd_v1.md`)의 채팅 규격(8.3·8.4절)을 따릅니다. 지금은 LLM 없이 단어 일치로 수집 자료를 찾는 임시 에이전트(`src/api/campus_agent.py`)가 답합니다. 팀 에이전트가 준비되면 서버 한 줄만 바꾸면 됩니다.
+운영 API는 팀의 `deu-agent` 패키지를 설치해 대화와 출처를 SSE로 제공합니다. 로컬 통합 서버는 패키지를 설치하지 않은 경우 키워드 기반 시연 에이전트를 사용합니다. 두 서비스의 배포 방법은 2절에 있습니다.
 
 ## 디렉터리 구조
 
@@ -55,29 +55,53 @@ python src/api/serve.py
 
 **임시 에이전트의 한계:** 문장을 새로 쓰지 않고 원문을 발췌합니다. “거기 운영시간은?” 같은 후속 질문의 맥락은 이해하지 못합니다. 자료에 없는 주제를 물으면 비슷한 단어가 든 엉뚱한 문단이 나올 수 있습니다.
 
-## 2. 팀 에이전트(deu_agent) 연결하기
+## 2. 웹과 API를 두 서비스로 배포하기
 
-[src/api/serve.py](../src/api/serve.py)에서 임시 라우터를 가져오는 줄을 SDD 8.1절의 `build_router`로 바꿉니다. `MyHistoryStore`는 백엔드가 구현한 대화 이력 저장소입니다.
+### 저장소에서 배포본 만들기
 
-팀 에이전트 패키지(`deu_agent`)는 `src/api/` 안에 두거나 같은 Python 환경에 설치합니다.
-
-```python
-# from campus_agent import build_router
-from deu_agent import build_router
-
-app.include_router(build_router(history_store=MyHistoryStore()), prefix="/api/chat")
-```
-
-화면은 `POST /api/chat/stream`의 SSE 이벤트(`meta` → `status` → `token` → `sources` → `done`, 오류 시 `error`)만 사용하므로 프런트는 고치지 않아도 됩니다. 대화 ID(`session_id`)는 지금은 화면이 만들고, `meta` 이벤트로 다른 값이 오면 그 값을 씁니다.
-
-엔드포인트는 서버를 켠 채 [FastAPI 문서](http://127.0.0.1:48732/docs)나 curl로 확인합니다.
+Python 3.11 이상(pip 포함)과 Node.js 22.12 이상 및 npm이 있는 환경에서 다음 명령을 실행합니다.
 
 ```bash
-curl -N -X POST http://127.0.0.1:48732/api/chat/stream \
-  -H 'Content-Type: application/json' \
-  -d '{"session_id":"test","message":"기말시험 언제야?"}'
-curl http://127.0.0.1:48732/api/chat/health
+python3 scripts/prepare_release.py
 ```
+
+명령이 출력하는 두 경로가 각각 업로드할 디렉터리입니다.
+
+| 업로드할 디렉터리 | 내용 | 호스트에서 할 일 |
+|---|---|---|
+| `dist/<릴리스>/src/web/` | `public/` 안의 HTML·CSS·이미지·JS, 같은 도메인 연결용 Caddyfile | 정적 루트를 `public/`로 지정하고 `/api/*`를 API로 전달 |
+| `dist/<릴리스>/src/api/` | FastAPI 앱, 에이전트 wheel, `requirements.txt`, 검색 인덱스, 기존 검색 API용 데이터 | Python 의존성 설치, 영속 디스크 연결, Uvicorn 실행 |
+
+기본 인덱스는 `ai_agent/index/current`가 가리키는 버전입니다. 인덱스는 Git 추적 대상에서 제외되어 있으므로 새 체크아웃이나 CI에서는 검증한 인덱스를 먼저 복원합니다. `--index /path/to/vYYYYMMDD`로 버전을 고를 수 있습니다. 새 인덱스 생성과 평가 방법은 [에이전트 안내](../ai_agent/README.md)를 따릅니다.
+
+에이전트 코드는 `ai_agent/`에서 수정하고 준비 명령을 다시 실행합니다. 빌드는 기존 SQLite와 키 파일을 복사하지 않습니다. 각 릴리스에 별도 경로가 생겨 이전 웹·API 쌍으로 되돌릴 수 있습니다.
+
+### API 호스트
+
+Python 3.11 이상을 사용합니다. `OPENAI_API_KEY`는 호스트의 시크릿 설정에 넣고, `DEU_HISTORY_DB`는 영속 디스크에 있는 SQLite 파일 경로로 지정합니다(예: `/var/data/deu/chat.sqlite3`). SQLite가 같은 디렉터리에 WAL 파일도 쓰므로 디렉터리 단위로 마운트합니다. 단일 인스턴스·단일 워커로 시작합니다. 기본 검색 경로는 API 폴더의 `index/`이며 `DEU_INDEX_DIR`로 변경할 수 있습니다.
+
+API 배포본 루트에서 설치 명령과 시작 명령을 실행합니다.
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn campus_api:create_app --factory --host 0.0.0.0 --port "${PORT:-8000}"
+```
+
+### 웹 호스트
+
+정적 호스팅에서는 `public/`를 게시하고, 호스트의 프록시 설정으로 `/api/*`의 메서드·전체 경로·요청 본문을 API 서비스에 전달합니다. 응답은 `text/event-stream`을 버퍼링하지 않고 흘려보내야 합니다. Node.js는 배포 준비 환경에서만 필요합니다.
+
+Caddy를 쓰는 경우에는 웹 배포본 루트에서 다음처럼 실행합니다. `api:8000`은 웹 호스트에서 접근 가능한 API 주소로 바꿉니다. 기본 웹 리슨 주소는 `:8080`이며 `WEB_ADDRESS`로 도메인 또는 포트를 지정할 수 있습니다.
+
+```bash
+API_UPSTREAM=api:8000 caddy run --config Caddyfile
+```
+
+### 배포 후 확인
+
+1. 웹 도메인의 `/api/chat/health`에서 `index_version`, `embed_model`, `chat_model`이 배포한 값인지 확인합니다.
+2. 웹에서 질문을 보내고 답변이 완성되기 전에 첫 글자가 나타나는지, 답변의 출처를 열 수 있는지 확인합니다. 배포 모드에서 API에 연결할 수 없으면 화면에 오류가 표시됩니다.
+3. 첫 답변이 끝나면 API를 재시작하고 같은 브라우저 대화에서 후속 질문을 보냅니다. 같은 세션의 이력이 유지되는지 확인합니다.
 
 ## 3. 기존 answer(question) 연결 (팀 확인 전까지 유지)
 
@@ -114,6 +138,8 @@ python src/api/build_campus_data.py   # → src/api/data/campus.json
 cd src/web
 npm ci && npm run dev            # Vite 개발 서버, /api는 FastAPI(48732)로 전달
 npm test && npm run lint         # 프런트 테스트·린트
+npx playwright install chromium  # 브라우저 테스트 최초 1회
+npm run test:browser             # 320·390·1440px 채팅 회귀 테스트
 
 cd ../api
 python -m pip install -r requirements-dev.txt

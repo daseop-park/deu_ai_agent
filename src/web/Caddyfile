@@ -1,0 +1,9 @@
+{$WEB_ADDRESS::8080} {
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM}
+	}
+	handle {
+		root * ./public
+		file_server
+	}
+}

@@ -5,10 +5,10 @@ const webRoot = fileURLToPath(new URL('.', import.meta.url));
 // campus.json and demo_search.json live with the backend that builds and searches them.
 const sharedData = fileURLToPath(new URL('../api/data', import.meta.url));
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ command }) => ({
   publicDir: false,
   esbuild: { jsx: 'automatic' },
-  define: { 'process.env.NODE_ENV': JSON.stringify(mode) },
+  define: { 'process.env.NODE_ENV': JSON.stringify(command === 'build' ? 'production' : 'development') },
   server: {
     host: '127.0.0.1',
     proxy: { '/api': 'http://127.0.0.1:48732' },
