@@ -13,11 +13,13 @@ Node.js 22.13 이상과 Python 3.11 이상이 필요합니다. 저장소 루트�
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r src/api/requirements-dev.txt
-python src/api/serve.py
+export DEU_HISTORY_DB="$PWD/.venv/chat.sqlite3"
+cd src/api
+python -m pip install -r requirements-dev.txt
+python serve.py
 ```
 
-기본 주소는 `http://127.0.0.1:8000`입니다. `serve:app`은 같은 환경에 설치된 팀 에이전트를 사용하고, 해당 패키지가 없으면 키워드 시연 에이전트를 사용합니다.
+실행 전 셸에 `OPENAI_API_KEY`를 설정합니다. 기본 주소는 `http://127.0.0.1:8000`입니다. `serve:app`은 배포본의 `deu-agent`와 검색 인덱스를 사용하며 필수 설정이 없으면 시작에 실패합니다.
 
 **터미널 2 · Next.js**
 
@@ -38,7 +40,7 @@ npm run dev
 | 설정 | web | api |
 |---|---|---|
 | Root Directory | `/src/web` | `/src/api` |
-| 빌드 | Railpack, `npm run build` | 기존 설정 |
+| 빌드 | Railpack, `npm run build` | Railpack, `requirements.txt` |
 | Start Command | `npm start` | `uvicorn serve:app --host :: --port $PORT` |
 | `PORT` | `8080` (공개 도메인 대상 포트도 8080) | `8000` |
 
@@ -52,7 +54,24 @@ http://${{api.RAILWAY_PRIVATE_DOMAIN}}:${{api.PORT}}
 
 API에 새 `/api/web-data`가 배포된 후 웹을 배포합니다. 웹 도메인의 `/api/web-data`에서 `demo`와 `campus`가 내려오는지, `/api/chat/health`가 응답하는지 확인합니다. SSE는 Next Route Handler가 본문 스트림을 바로 전달하며 Next 응답 압축은 꺼져 있습니다.
 
-별도로 팀 에이전트 wheel과 검색 인덱스가 필요한 호스트에서는 `python3 scripts/prepare_release.py`로 API 배포본을 만들 수 있습니다. 기본 인덱스는 `ai_agent/index/current`이며 새 체크아웃에서는 인덱스를 복원하거나 `--index`로 지정합니다. 출력된 API 폴더에서 `python -m pip install -r requirements.txt` 후 `uvicorn campus_api:create_app --factory`로 실행합니다. 이 방식은 API 환경에 `OPENAI_API_KEY`와 영속 디스크의 `DEU_HISTORY_DB` 경로가 필요합니다. Railway 웹은 Next를 직접 실행하므로 이 준비 단계와 Caddy가 필요하지 않습니다.
+### 실제 에이전트 설정
+
+API는 `vendor/`에 포함된 wheel을 설치하고 `index/`의 검색 인덱스를 로드합니다. Railpack 설치 단계는 wheel을 먼저 복사합니다. 배포 시 원본 `ai_agent/`나 인덱스 재생성은 필요하지 않습니다.
+
+- API 서비스 변수에 `OPENAI_API_KEY`를 저장하고 영속 볼륨을 연결합니다. 기본 SQLite 위치는 `$RAILWAY_VOLUME_MOUNT_PATH/chat.sqlite3`입니다. 기존 이력을 사용하려면 `DEU_HISTORY_DB`를 해당 볼륨의 기존 파일 경로로 설정합니다.
+- 패키지·키·저장 경로·인덱스가 빠지거나 `DEU_MOCK_LLM=true`이면 기동에 실패합니다. `DEU_INDEX_DIR`로 인덱스를 바꿀 경우 임베딩 모델과 일치하는 완전한 인덱스가 필요합니다.
+- 배포 검증은 공개 웹의 `/api/chat/health`에서 모델과 인덱스 버전을 확인한 뒤 실제 질문을 보냅니다. `/api/chat/stream`의 `done.usage`에 입력·출력 토큰이 모두 기록되고 답변에 학교 자료 출처가 오는지 확인합니다.
+
+에이전트나 인덱스를 갱신할 때는 저장소 루트에서 아래 명령으로 배포 파일을 다시 만듭니다. 휠 버전을 올렸다면 먼저 `src/api/requirements.txt`의 파일명을 맞추고 이전 버전의 휠은 제거합니다. 검증한 wheel과 인덱스를 같은 커밋에 포함합니다.
+
+```bash
+release_dir=$(mktemp -d)
+python3 scripts/prepare_release.py --output "$release_dir/release"
+cp -R "$release_dir/release/src/api/vendor/." src/api/vendor/
+cp -R "$release_dir/release/src/api/index/." src/api/index/
+```
+
+준비 명령은 로컬의 `ai_agent/index/current`를 우선 사용하고 새 체크아웃에서는 커밋된 `src/api/index`를 사용합니다. 다른 인덱스를 배포하려면 `--index`에 경로를 지정합니다.
 
 ## 3. 기존 answer(question) 연결 (팀 확인 전까지 유지)
 
@@ -74,7 +93,7 @@ HTTP 502가 반환되면 서버 터미널에서 함수 실행 오류나 반환 �
 
 ```bash
 git pull
-python -m pip install -r src/api/requirements-dev.txt
+(cd src/api && python -m pip install -r requirements-dev.txt)
 python src/api/build_campus_data.py   # → src/api/data/campus.json
 ```
 

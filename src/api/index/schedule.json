@@ -1,0 +1,522 @@
+[
+ {
+  "academic_year": 2026,
+  "start": "2026-03-01",
+  "end": "2026-03-01",
+  "title": "학기개시일,삼일절",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-03-02",
+  "end": "2026-03-02",
+  "title": "대체휴일(삼일절)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-03-03",
+  "end": "2026-03-03",
+  "title": "개강일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-03-05",
+  "end": "2026-03-09",
+  "title": "수강정정",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-03-26",
+  "end": "2026-03-26",
+  "title": "수업일수 1/4선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-03-30",
+  "end": "2026-03-30",
+  "title": "학기개시일 30일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-04-06",
+  "end": "2026-04-06",
+  "title": "수업일수 1/3선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-04-21",
+  "end": "2026-04-27",
+  "title": "중간시험",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-04-22",
+  "end": "2026-04-22",
+  "title": "수업일수 1/2선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-04-29",
+  "end": "2026-04-29",
+  "title": "학기개시일 60일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-01",
+  "end": "2026-05-01",
+  "title": "근로자의 날",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-04",
+  "end": "2026-05-04",
+  "title": "임시 휴강일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-05",
+  "end": "2026-05-05",
+  "title": "어린이날",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-14",
+  "end": "2026-05-14",
+  "title": "수업일수 2/3선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-22",
+  "end": "2026-05-22",
+  "title": "수업일수 3/4선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-25",
+  "end": "2026-05-25",
+  "title": "대체휴일(부처님오신날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-05-29",
+  "end": "2026-05-29",
+  "title": "학기개시일 90일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-03",
+  "end": "2026-06-03",
+  "title": "지방선거일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-06",
+  "end": "2026-06-06",
+  "title": "현충일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-09",
+  "end": "2026-06-09",
+  "title": "지정보강일(5월 5일(화) 어린이날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-10",
+  "end": "2026-06-10",
+  "title": "지정보강일(6월 3일(수) 지방선거일)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-11",
+  "end": "2026-06-11",
+  "title": "지정보강일(5월 25일(월) 대체휴일, 부처님오신날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-12",
+  "end": "2026-06-12",
+  "title": "지정보강일(5월 1일(금) 근로자의날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-13",
+  "end": "2026-06-13",
+  "title": "지정보강일(6월 6일(토) 현충일), 미래융합대학",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-15",
+  "end": "2026-06-15",
+  "title": "지정보강일(5월 4일(월) 임시 휴강일)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-16",
+  "end": "2026-06-22",
+  "title": "기말시험",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-20",
+  "end": "2026-06-20",
+  "title": "기말시험(미래융합대학)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-23",
+  "end": "2026-06-23",
+  "title": "하계방학 시작일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-06-24",
+  "end": "2026-07-14",
+  "title": "하계계절수업",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-07-17",
+  "end": "2026-07-17",
+  "title": "제헌절",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-08-14",
+  "end": "2026-08-14",
+  "title": "2025학년도 후기 학위 수여식",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-08-15",
+  "end": "2026-08-15",
+  "title": "광복절",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-08-17",
+  "end": "2026-08-17",
+  "title": "대체휴일(광복절)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-08-18",
+  "end": "2026-08-24",
+  "title": "수강신청",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-08-21",
+  "end": "2026-08-26",
+  "title": "현금등록",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-09-01",
+  "end": "2026-09-01",
+  "title": "학기개시일, 개강일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-09-03",
+  "end": "2026-09-07",
+  "title": "수강정정",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-09-24",
+  "end": "2026-09-26",
+  "title": "추석",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-09-28",
+  "end": "2026-09-28",
+  "title": "수업일수 1/4선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-09-30",
+  "end": "2026-09-30",
+  "title": "학기개시일 30일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-03",
+  "end": "2026-10-03",
+  "title": "개천절",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-05",
+  "end": "2026-10-05",
+  "title": "대체휴일(개천절)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-08",
+  "end": "2026-10-08",
+  "title": "수업일수 1/3선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-09",
+  "end": "2026-10-09",
+  "title": "한글날",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-22",
+  "end": "2026-10-22",
+  "title": "개교기념일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-27",
+  "end": "2026-11-02",
+  "title": "중간시험(9주차)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-28",
+  "end": "2026-10-28",
+  "title": "수업일수 1/2선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-10-30",
+  "end": "2026-10-30",
+  "title": "학기개시일 60일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-11-16",
+  "end": "2026-11-16",
+  "title": "수업일수 2/3선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-11-24",
+  "end": "2026-11-24",
+  "title": "수업일수 3/4선",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-11-29",
+  "end": "2026-11-29",
+  "title": "학기개시일 90일째",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-08",
+  "end": "2026-12-08",
+  "title": "지정보강일(10월 9일(금) 한글날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-09",
+  "end": "2026-12-09",
+  "title": "지정보강일(10월 22일(목) 개교기념일)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-10",
+  "end": "2026-12-10",
+  "title": "지정보강일(9월 24일(목) 추석)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-11",
+  "end": "2026-12-11",
+  "title": "지정보강일(9월 25일(금) 추석)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-12",
+  "end": "2026-12-12",
+  "title": "지정보강일(9월 26일(토) 추석), 미래융합대학",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-14",
+  "end": "2026-12-14",
+  "title": "지정보강일(10월 5일(월) 개천절, 대체휴일)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-15",
+  "end": "2026-12-21",
+  "title": "기말시험",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-22",
+  "end": "2026-12-22",
+  "title": "동계방학 시작일",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-25",
+  "end": "2026-12-25",
+  "title": "성탄절",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2026-12-28",
+  "end": "2027-01-18",
+  "title": "동계계절수업",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2027-01-01",
+  "end": "2027-01-01",
+  "title": "신정",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2027-02-06",
+  "end": "2027-02-09",
+  "title": "설날, 대체휴일(설날)",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2027-02-12",
+  "end": "2027-02-12",
+  "title": "2026학년도 전기 학위 수여식",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ },
+ {
+  "academic_year": 2026,
+  "start": "2027-02-15",
+  "end": "2027-02-18",
+  "title": "현금등록, 수강신청",
+  "source_url": "https://www.deu.ac.kr/www/scheduleList.do",
+  "collected_at": "2026-12-02"
+ }
+]

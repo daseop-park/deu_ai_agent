@@ -1,18 +1,21 @@
+import os
+import runpy
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from campus_api import create_app
-from campus_demo import lunch_for
-from serve import app
+from campus_demo import demo_answer, lunch_for
 
 
 class StandaloneTests(TestCase):
     def test_missing_wheel_cannot_start_the_production_api_as_a_demo(self):
         with patch.dict(sys.modules, {"deu_agent": None}), self.assertRaises(ModuleNotFoundError):
-            create_app()
+            runpy.run_module("serve")
 
 
 class LunchLookupTests(TestCase):
@@ -40,14 +43,17 @@ class LunchLookupTests(TestCase):
 
 class SearchTests(TestCase):
     def setUp(self):
-        self.client = TestClient(app)
+        work = self.enterContext(TemporaryDirectory())
+        self.enterContext(patch.dict(os.environ, {"DEU_HISTORY_DB": str(Path(work) / "chat.sqlite3")}))
+        self.answer = demo_answer
+        self.client = TestClient(create_app(answer_provider=lambda question: self.answer(question)))
         self.addCleanup(self.client.close)
 
     def ask(self, text):
         return self.client.post("/api/search", json={"question": text})
 
     def test_sync_text_provider_receives_the_full_question(self):
-        with patch("serve.answer", return_value="답변 첫 줄\n두 번째 줄") as provider:
+        with patch.object(self, "answer", return_value="답변 첫 줄\n두 번째 줄") as provider:
             response = self.ask("  도서관 좌석을 예약하려면?  ")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"answer": "답변 첫 줄\n두 번째 줄"})
@@ -60,7 +66,7 @@ class SearchTests(TestCase):
                 "source_url": "https://lib.deu.ac.kr/",
             }
 
-        with patch("serve.answer", new=answer):
+        with patch.object(self, "answer", new=answer):
             response = self.ask("중앙도서관 이용 방법은?")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
@@ -69,7 +75,7 @@ class SearchTests(TestCase):
         )
 
     def test_blank_question_rejected_before_call(self):
-        with patch("serve.answer") as provider:
+        with patch.object(self, "answer") as provider:
             self.assertEqual(self.ask("   ").status_code, 422)
         provider.assert_not_called()
 
@@ -81,7 +87,7 @@ class SearchTests(TestCase):
         ]:
             with (
                 self.subTest(result=result),
-                patch("serve.answer", side_effect=[result]),
+                patch.object(self, "answer", side_effect=[result]),
                 self.assertLogs("serve", "ERROR"),
             ):
                 response = self.ask("질문")

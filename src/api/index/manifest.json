@@ -1,0 +1,45 @@
+{
+  "version": "v20261207",
+  "built_at": "2026-12-07T09:25:45+09:00",
+  "embed_model": "text-embedding-3-large",
+  "embed_dim": 3072,
+  "page_count": 35,
+  "attachment_count": 8,
+  "chunk_count": 120,
+  "doc_types": {
+    "info": 81,
+    "calendar_summary": 12,
+    "news": 19,
+    "attachment": 8
+  },
+  "schedule_count": 65,
+  "schedule_range": [
+    "2026-03-01",
+    "2027-02-18"
+  ],
+  "academic_year": 2026,
+  "notice_count": 163,
+  "boards": [
+    "공지사항/교육·모집",
+    "공지사항/기숙사",
+    "공지사항/외부기관",
+    "공지사항/일반",
+    "공지사항/입찰",
+    "공지사항/장학",
+    "공지사항/채용",
+    "동의소식/동의TODAY",
+    "동의소식/소식지",
+    "동의소식/언론에비친동의",
+    "커뮤니티/분실물센터",
+    "커뮤니티/자료실",
+    "학생지원/교수학습개발센터",
+    "학생지원/전공설계지원센터",
+    "학생지원/콜라보교육센터"
+  ],
+  "snapshot_date": "2026-12-02",
+  "masked": {},
+  "sources": {
+    "pages.jsonl": "9fb66ef3421d5c13",
+    "attachments.jsonl": "e4231014f9111b49"
+  }
+}
