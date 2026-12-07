@@ -2,6 +2,8 @@
 
 import inspect
 import logging
+import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -12,9 +14,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, HttpUrl, StringConstraints
 
-# The chat screen talks to /api/chat (SDD v1 8.3·8.4). When the team agent is ready,
-# replace this with `from deu_agent import build_router` and pass its HistoryStore (SDD 8.1).
-from campus_agent import build_router
+# The chat screen talks to /api/chat (SDD v1 8.3·8.4) over SSE.
+# Team agent (deu_agent) if installed (`pip install -e ai_agent`), else the keyword stand-in.
+try:
+    from deu_agent import DeuAgent, SqliteHistoryStore, build_router
+except ImportError:
+    DeuAgent = None
+    from campus_agent import build_router
 from campus_demo import available_lunch
 
 # Legacy POST /api/search, kept until the team confirms the SDD contract.
@@ -22,8 +28,22 @@ from campus_demo import demo_answer as answer
 
 WEB = Path(__file__).resolve().parents[1] / "web"  # React page built in src/web
 logger = logging.getLogger(__name__)
-app = FastAPI(title="동의대학교 검색")
-app.include_router(build_router(), prefix="/api/chat")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if DeuAgent is not None:
+        app.state.deu_agent = DeuAgent.from_settings()  # loads the index once at startup
+    yield
+
+
+app = FastAPI(title="동의대학교 검색", lifespan=lifespan)
+if DeuAgent is not None:
+    default_db = WEB.parent.parent / "ai_agent" / "data" / "chat_history.sqlite3"  # gitignored
+    history = SqliteHistoryStore(os.environ.get("DEU_HISTORY_DB", default_db))
+    app.include_router(build_router(history_store=history), prefix="/api/chat")
+else:
+    app.include_router(build_router(), prefix="/api/chat")
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
